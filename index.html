@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Scanner ing Vicente Monroy</title>
+  <title>Scaner ing Vicente Monroy</title>
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <style>
     :root {
@@ -35,7 +35,6 @@
       color: var(--text);
     }
 
-    /* Borde difuminado en pantalla completa según resultado */
     .screen-glow {
       position: fixed;
       inset: 0;
@@ -127,6 +126,7 @@
       font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
+      touch-action: manipulation;
       transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
@@ -191,6 +191,7 @@
 
     .hidden {
       display: none !important;
+      pointer-events: none !important;
     }
 
     input, select {
@@ -350,7 +351,6 @@
       font-weight: 700;
     }
 
-    /* Modal de faltantes */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -409,7 +409,7 @@
   <div class="container">
     <div class="header">
       <div>
-        <h3 class="title">Scanner ing Vicente Monroy</h3>
+        <h3 class="title">Scaner ing Vicente Monroy</h3>
         <div class="subtitle">Control Académico · QR & Sheets</div>
       </div>
       <div id="contadorVivo" class="counter-badge">0 / 0</div>
@@ -420,7 +420,6 @@
       <button id="tabGrupos" type="button">Grupos</button>
     </div>
 
-    <!-- VISTA INICIO / ESCANER -->
     <div id="vistaInicio">
       <div class="card">
         <div class="card-top-line">
@@ -470,7 +469,6 @@
       <div id="estado">Listo.</div>
     </div>
 
-    <!-- VISTA GRUPOS -->
     <div id="vistaGrupos" class="hidden">
       <div class="card">
         <span class="card-title">+ Añadir grupo</span>
@@ -501,7 +499,6 @@
     </div>
   </div>
 
-  <!-- MODAL FALTANTES -->
   <div id="modalFaltantes" class="modal-backdrop hidden">
     <div class="modal-box">
       <div class="modal-header">
@@ -583,8 +580,6 @@
       glowEl.classList.add("err");
       sonar(220, 260);
       vibrar([95, 50, 95]);
-    } else {
-      estadoEl.textContent = msg;
     }
 
     if (glowTimer) clearTimeout(glowTimer);
