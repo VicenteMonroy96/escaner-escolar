@@ -17,6 +17,23 @@
       max-width: 520px;
       margin: 0 auto;
     }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .contador-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #172554;
+      border: 1px solid #3b82f6;
+      color: #93c5fd;
+      font-size: 0.85rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
     .nav {
       display: flex;
       gap: 8px;
@@ -80,7 +97,10 @@
 </head>
 <body>
   <div class="container">
-    <h3 style="margin:0 0 10px 0;">Scaner ing Vicente Monroy</h3>
+    <div class="top-bar">
+      <h3 style="margin:0;">Scaner ing Vicente Monroy</h3>
+      <div id="contadorVivo" class="contador-pill">0 / 0</div>
+    </div>
 
     <div class="nav">
       <button id="tabInicio" class="active" type="button">Inicio</button>
@@ -164,12 +184,39 @@
   let ultimoCode = "";
   let ultimoTime = 0;
 
+  let alumnosGrupo = [];
+  let escaneadosSet = new Set();
+
   const video = document.getElementById("video");
   const canvas = document.getElementById("canvas");
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
 
   function setEstado(msg) {
     document.getElementById("estado").textContent = msg;
+  }
+
+  function actualizarContador() {
+    const total = alumnosGrupo.length;
+    const hechos = escaneadosSet.size;
+    document.getElementById("contadorVivo").textContent = total > 0 ? `${hechos} / ${total}` : `${hechos} esc.`;
+  }
+
+  async function cargarAlumnosGrupo() {
+    const grupo = document.getElementById("selGrupo").value;
+    alumnosGrupo = [];
+    escaneadosSet.clear();
+    actualizarContador();
+
+    if (!grupo) return;
+
+    try {
+      const res = await fetch(`${API_URL}?accion=alumnos&grupo=${encodeURIComponent(grupo)}&t=${Date.now()}`);
+      const data = await res.json();
+      if (data.ok && Array.isArray(data.alumnos)) {
+        alumnosGrupo = data.alumnos;
+        actualizarContador();
+      }
+    } catch (_) {}
   }
 
   function mostrarVista(v) {
@@ -201,6 +248,9 @@
       sel1.innerHTML = '<option value="">Sin grupos</option>';
       sel2.innerHTML = '<option value="">Sin grupos</option>';
       txt.textContent = "Aun no hay grupos.";
+      alumnosGrupo = [];
+      escaneadosSet.clear();
+      actualizarContador();
       return;
     }
 
@@ -218,6 +268,7 @@
 
     if (prev && grupos.includes(prev)) sel1.value = prev;
     txt.textContent = grupos.join(" · ");
+    cargarAlumnosGrupo();
   }
 
   async function cargarGrupos() {
@@ -377,8 +428,12 @@
       if (!data.ok) {
         setEstado("Error: " + (data.error || "fallo al registrar"));
       } else if (data.duplicado) {
+        escaneadosSet.add(String(data.id || idAlumno).trim().toLowerCase());
+        actualizarContador();
         setEstado("Ya registrado: " + data.alumno);
       } else {
+        escaneadosSet.add(String(data.id || idAlumno).trim().toLowerCase());
+        actualizarContador();
         setEstado("OK: " + data.alumno + (data.valor ? " (" + data.valor + ")" : ""));
       }
     } catch (err) {
@@ -388,6 +443,7 @@
 
   document.getElementById("tabInicio").addEventListener("click", () => mostrarVista("inicio"));
   document.getElementById("tabGrupos").addEventListener("click", () => mostrarVista("grupos"));
+  document.getElementById("selGrupo").addEventListener("change", cargarAlumnosGrupo);
   document.getElementById("btnModoAsist").addEventListener("click", () => setModo("asistencia"));
   document.getElementById("btnModoCalif").addEventListener("click", () => setModo("calificar"));
   document.getElementById("btnIniciarCam").addEventListener("click", iniciarCamara);
