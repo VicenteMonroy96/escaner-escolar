@@ -55,12 +55,21 @@
     .card {
       background: #1e293b;
       border: 1px solid #334155;
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 12px;
       margin-bottom: 12px;
     }
+    .section-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
     .hidden {
-      display: none;
+      display: none !important;
     }
     input, select {
       padding: 9px 10px;
@@ -74,22 +83,86 @@
       gap: 8px;
       margin-top: 8px;
     }
+    .row:first-child {
+      margin-top: 0;
+    }
     .row > * {
       flex: 1;
       min-width: 0;
     }
+
+    /* Cuadros-botón de grupos */
+    .grupos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .grupo-sq-btn {
+      aspect-ratio: 1 / 1;
+      padding: 8px;
+      border-radius: 12px;
+      border: 1.5px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      text-align: center;
+    }
+    .grupo-sq-btn.selected {
+      background: #1d4ed8;
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 2px rgba(147, 197, 253, 0.25);
+    }
+    .grupo-sq-name {
+      font-size: 1rem;
+      font-weight: 800;
+      word-break: break-word;
+    }
+    .grupo-sq-sub {
+      font-size: 0.7rem;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+    .grupo-sq-btn.selected .grupo-sq-sub {
+      color: #dbeafe;
+    }
+
+    /* Marco organizado de cámara */
+    .camera-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #334155;
+      background: #050811;
+    }
     video {
       width: 100%;
-      max-height: 300px;
-      background: #000;
-      border-radius: 10px;
-      margin-top: 10px;
+      max-height: 290px;
+      object-fit: cover;
+      display: block;
     }
+    .scan-guide {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 170px;
+      height: 170px;
+      transform: translate(-50%, -50%);
+      border: 2px solid rgba(56, 189, 248, 0.85);
+      border-radius: 14px;
+      box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.36);
+      pointer-events: none;
+    }
+
     #estado {
       margin-top: 10px;
-      padding: 10px;
-      border-radius: 8px;
-      background: #0f172a;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #1e293b;
+      border: 1px solid #334155;
       border-left: 4px solid #38bdf8;
       font-size: 0.9rem;
     }
@@ -107,15 +180,23 @@
       <button id="tabGrupos" type="button">Grupos</button>
     </div>
 
+    <!-- VISTA INICIO -->
     <div id="vistaInicio">
       <div class="card">
-        <label for="selGrupo">Grupo:</label>
-        <div class="row">
-          <select id="selGrupo"><option value="">Cargando...</option></select>
+        <span class="section-label">Selecciona un grupo</span>
+        <div id="gridGrupos" class="grupos-grid">
+          <div style="grid-column:span 3;color:#94a3b8;font-size:0.9rem;padding:8px;">Cargando grupos...</div>
+        </div>
+      </div>
+
+      <!-- Panel de opciones al seleccionar grupo -->
+      <div id="panelOpcionesGrupo" class="card hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <span class="section-label" style="margin:0;">Opciones del grupo: <strong id="lblGrupoElegido" style="color:#f8fafc;">-</strong></span>
         </div>
 
         <div class="row">
-          <button id="btnModoAsist" class="active" type="button">Asistencia</button>
+          <button id="btnModoAsist" type="button">Asistencia</button>
           <button id="btnModoCalif" type="button">Calificar (5-10)</button>
         </div>
 
@@ -133,41 +214,45 @@
           </div>
         </div>
 
+        <div class="row" style="margin-top:10px;">
+          <input id="txtEditarInline" type="text" placeholder="Nuevo nombre para editar grupo" />
+          <button id="btnEditarInline" type="button">Editar grupo</button>
+        </div>
+
         <div class="row">
-          <button id="btnIniciarCam" type="button">Iniciar camara</button>
-          <button id="btnDetenerCam" type="button">Detener camara</button>
+          <button id="btnEliminarInline" type="button" style="background:#7f1d1d;border-color:#f87171;">Eliminar grupo</button>
         </div>
       </div>
 
-      <video id="video" playsinline muted autoplay></video>
+      <!-- Cámara organizada (solo visible al activar) -->
+      <div id="panelCamara" class="card hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <span class="section-label" style="margin:0;">Escáner · <span id="lblAccionCamara" style="color:#38bdf8;">-</span></span>
+          <button id="btnDetenerCam" type="button" style="padding:6px 10px;font-size:0.8rem;background:#7f1d1d;border-color:#f87171;">Detener cámara</button>
+        </div>
+        <div class="camera-frame">
+          <video id="video" playsinline muted autoplay></video>
+          <div class="scan-guide"></div>
+        </div>
+      </div>
+
       <canvas id="canvas" class="hidden"></canvas>
-      <div id="estado">Listo.</div>
+      <div id="estado">Selecciona un grupo para comenzar.</div>
     </div>
 
+    <!-- VISTA GRUPOS -->
     <div id="vistaGrupos" class="hidden">
       <div class="card">
-        <strong>+ Anadir grupo</strong>
+        <span class="section-label">+ Añadir grupo</span>
         <div class="row">
           <input id="txtNuevoGrupo" type="text" placeholder="Nombre del grupo (ej. 101)" />
-          <button id="btnCrearGrupo" type="button">+ Anadir</button>
+          <button id="btnCrearGrupo" type="button">+ Añadir</button>
         </div>
       </div>
 
       <div class="card">
-        <strong>Editar o eliminar grupo</strong>
-        <div class="row">
-          <select id="selGrupoAdmin"></select>
-          <input id="txtNuevoNombre" type="text" placeholder="Nuevo nombre" />
-        </div>
-        <div class="row">
-          <button id="btnEditarGrupo" type="button">Editar</button>
-          <button id="btnEliminarGrupo" type="button">Eliminar</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <strong>Grupos en Sheets</strong>
-        <div id="listaGruposTexto" style="margin-top:8px;font-size:0.9rem;color:#cbd5e1;">-</div>
+        <span class="section-label">Grupos registrados en Sheets</span>
+        <div id="listaGruposTexto" style="font-size:0.9rem;color:#cbd5e1;">-</div>
       </div>
     </div>
   </div>
@@ -177,6 +262,7 @@
   const TOKEN = "Lasmonas12";
 
   let grupos = [];
+  let grupoActual = "";
   let modo = "asistencia";
   let stream = null;
   let escaneando = false;
@@ -202,15 +288,14 @@
   }
 
   async function cargarAlumnosGrupo() {
-    const grupo = document.getElementById("selGrupo").value;
     alumnosGrupo = [];
     escaneadosSet.clear();
     actualizarContador();
 
-    if (!grupo) return;
+    if (!grupoActual) return;
 
     try {
-      const res = await fetch(`${API_URL}?accion=alumnos&grupo=${encodeURIComponent(grupo)}&t=${Date.now()}`);
+      const res = await fetch(`${API_URL}?accion=alumnos&grupo=${encodeURIComponent(grupoActual)}&t=${Date.now()}`);
       const data = await res.json();
       if (data.ok && Array.isArray(data.alumnos)) {
         alumnosGrupo = data.alumnos;
@@ -228,47 +313,67 @@
     if (!esInicio) detenerCamara();
   }
 
-  function setModo(m) {
-    modo = m;
-    document.getElementById("btnModoAsist").classList.toggle("active", m === "asistencia");
-    document.getElementById("btnModoCalif").classList.toggle("active", m === "calificar");
-    document.getElementById("boxCalif").classList.toggle("hidden", m !== "calificar");
+  function seleccionarGrupo(nombreGrupo) {
+    grupoActual = nombreGrupo;
+    detenerCamara();
+    pintarGrupos();
+
+    const panel = document.getElementById("panelOpcionesGrupo");
+    if (!grupoActual) {
+      panel.classList.add("hidden");
+      setEstado("Selecciona un grupo para comenzar.");
+      return;
+    }
+
+    panel.classList.remove("hidden");
+    document.getElementById("lblGrupoElegido").textContent = grupoActual;
+    document.getElementById("txtEditarInline").value = "";
+    setEstado(`Grupo '${grupoActual}' seleccionado. Elige Asistencia o Calificar.`);
+    cargarAlumnosGrupo();
+  }
+
+  async function activarModoYCamara(nuevoModo) {
+    if (!grupoActual) return alert("Selecciona un grupo primero.");
+    modo = nuevoModo;
+    document.getElementById("btnModoAsist").classList.toggle("active", modo === "asistencia");
+    document.getElementById("btnModoCalif").classList.toggle("active", modo === "calificar");
+    document.getElementById("boxCalif").classList.toggle("hidden", modo !== "calificar");
+    document.getElementById("lblAccionCamara").textContent = modo === "calificar" ? "CALIFICAR" : "ASISTENCIA";
+
+    await iniciarCamara();
   }
 
   function pintarGrupos() {
-    const sel1 = document.getElementById("selGrupo");
-    const sel2 = document.getElementById("selGrupoAdmin");
+    const grid = document.getElementById("gridGrupos");
     const txt = document.getElementById("listaGruposTexto");
-
-    const prev = sel1.value;
-    sel1.innerHTML = "";
-    sel2.innerHTML = "";
+    grid.innerHTML = "";
 
     if (!grupos.length) {
-      sel1.innerHTML = '<option value="">Sin grupos</option>';
-      sel2.innerHTML = '<option value="">Sin grupos</option>';
-      txt.textContent = "Aun no hay grupos.";
+      grid.innerHTML = `<div style="grid-column:span 3;color:#94a3b8;font-size:0.9rem;padding:8px;">No hay grupos registrados. Ve a la pestaña Grupos para añadir uno.</div>`;
+      txt.textContent = "Aún no hay grupos.";
+      grupoActual = "";
+      document.getElementById("panelOpcionesGrupo").classList.add("hidden");
       alumnosGrupo = [];
       escaneadosSet.clear();
       actualizarContador();
       return;
     }
 
-    grupos.forEach(g => {
-      const o1 = document.createElement("option");
-      o1.value = g;
-      o1.textContent = g;
-      sel1.appendChild(o1);
+    if (grupoActual && !grupos.includes(grupoActual)) {
+      grupoActual = "";
+      document.getElementById("panelOpcionesGrupo").classList.add("hidden");
+    }
 
-      const o2 = document.createElement("option");
-      o2.value = g;
-      o2.textContent = g;
-      sel2.appendChild(o2);
+    grupos.forEach(g => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "grupo-sq-btn" + (g === grupoActual ? " selected" : "");
+      btn.innerHTML = `<span class="grupo-sq-name">${escapeHtml(g)}</span><span class="grupo-sq-sub">Grupo</span>`;
+      btn.addEventListener("click", () => seleccionarGrupo(g));
+      grid.appendChild(btn);
     });
 
-    if (prev && grupos.includes(prev)) sel1.value = prev;
     txt.textContent = grupos.join(" · ");
-    cargarAlumnosGrupo();
   }
 
   async function cargarGrupos() {
@@ -298,7 +403,9 @@
       if (data.ok) {
         grupos = data.grupos || [];
         document.getElementById("txtNuevoGrupo").value = "";
+        grupoActual = nombre;
         pintarGrupos();
+        seleccionarGrupo(nombre);
         alert("Grupo creado: " + nombre);
       } else {
         alert("Error: " + (data.error || "no se pudo crear"));
@@ -309,21 +416,22 @@
   }
 
   async function editarGrupo() {
-    const actual = document.getElementById("selGrupoAdmin").value;
-    const nuevo = document.getElementById("txtNuevoNombre").value.trim();
-    if (!actual || !nuevo) return alert("Selecciona grupo y escribe el nuevo nombre.");
+    if (!grupoActual) return alert("Selecciona un grupo primero.");
+    const nuevo = document.getElementById("txtEditarInline").value.trim();
+    if (!nuevo) return alert("Escribe el nuevo nombre del grupo.");
 
     try {
       const res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ token: TOKEN, accion: "renombrar_grupo", grupoActual: actual, grupoNuevo: nuevo })
+        body: JSON.stringify({ token: TOKEN, accion: "renombrar_grupo", grupoActual: grupoActual, grupoNuevo: nuevo })
       });
       const data = await res.json();
       if (data.ok) {
         grupos = data.grupos || [];
-        document.getElementById("txtNuevoNombre").value = "";
+        grupoActual = nuevo;
         pintarGrupos();
+        seleccionarGrupo(nuevo);
         alert("Grupo renombrado a: " + nuevo);
       } else {
         alert("Error: " + (data.error || "no se pudo renombrar"));
@@ -334,9 +442,9 @@
   }
 
   async function eliminarGrupo() {
-    const objetivo = document.getElementById("selGrupoAdmin").value;
-    if (!objetivo) return;
-    if (!confirm(`Eliminar '${objetivo}' y sus hojas?`)) return;
+    if (!grupoActual) return alert("Selecciona un grupo primero.");
+    const objetivo = grupoActual;
+    if (!confirm(`¿Eliminar '${objetivo}' y sus hojas de Asistencia y Calificaciones?`)) return;
 
     try {
       const res = await fetch(API_URL, {
@@ -347,7 +455,10 @@
       const data = await res.json();
       if (data.ok) {
         grupos = data.grupos || [];
+        grupoActual = "";
+        detenerCamara();
         pintarGrupos();
+        setEstado("Grupo eliminado: " + objetivo);
         alert("Grupo eliminado: " + objetivo);
       } else {
         alert("Error: " + (data.error || "no se pudo eliminar"));
@@ -358,8 +469,9 @@
   }
 
   async function iniciarCamara() {
-    const grupo = document.getElementById("selGrupo").value;
-    if (!grupo) return alert("Selecciona un grupo primero.");
+    if (!grupoActual) return alert("Selecciona un grupo primero.");
+    detenerCamara();
+    document.getElementById("panelCamara").classList.remove("hidden");
 
     try {
       stream = await navigator.mediaDevices.getUserMedia({
@@ -369,10 +481,10 @@
       video.srcObject = stream;
       await video.play();
       escaneando = true;
-      setEstado("Camara activa en grupo: " + grupo);
+      setEstado(`Cámara activa (${modo.toUpperCase()}) en grupo: ${grupoActual}`);
       loopQR();
     } catch (err) {
-      setEstado("Error camara: " + err.message);
+      setEstado("Error cámara: " + err.message);
     }
   }
 
@@ -384,7 +496,7 @@
       stream = null;
     }
     video.srcObject = null;
-    setEstado("Camara detenida.");
+    document.getElementById("panelCamara").classList.add("hidden");
   }
 
   function loopQR() {
@@ -409,8 +521,8 @@
   }
 
   async function enviarLectura(idAlumno) {
-    const grupo = document.getElementById("selGrupo").value;
-    const payload = { token: TOKEN, accion: modo, grupo: grupo, id: idAlumno };
+    if (!grupoActual) return;
+    const payload = { token: TOKEN, accion: modo, grupo: grupoActual, id: idAlumno };
 
     if (modo === "calificar") {
       payload.actividad = document.getElementById("txtActividad").value.trim() || "Act 1";
@@ -441,13 +553,20 @@
     }
   }
 
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, m => ({
+      "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
+    }[m]));
+  }
+
   document.getElementById("tabInicio").addEventListener("click", () => mostrarVista("inicio"));
   document.getElementById("tabGrupos").addEventListener("click", () => mostrarVista("grupos"));
-  document.getElementById("selGrupo").addEventListener("change", cargarAlumnosGrupo);
-  document.getElementById("btnModoAsist").addEventListener("click", () => setModo("asistencia"));
-  document.getElementById("btnModoCalif").addEventListener("click", () => setModo("calificar"));
-  document.getElementById("btnIniciarCam").addEventListener("click", iniciarCamara);
-  document.getElementById("btnDetenerCam").addEventListener("click", detenerCamara);
+  document.getElementById("btnModoAsist").addEventListener("click", () => activarModoYCamara("asistencia"));
+  document.getElementById("btnModoCalif").addEventListener("click", () => activarModoYCamara("calificar"));
+  document.getElementById("btnDetenerCam").addEventListener("click", () => {
+    detenerCamara();
+    setEstado("Cámara detenida.");
+  });
   document.getElementById("btnCrearGrupo").addEventListener("click", crearGrupo);
   document.getElementById("btnEditarGrupo").addEventListener("click", editarGrupo);
   document.getElementById("btnEliminarGrupo").addEventListener("click", eliminarGrupo);
