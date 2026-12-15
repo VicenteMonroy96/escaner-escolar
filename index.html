@@ -526,11 +526,11 @@
     <div class="topbar">
       <div>
         <div class="brand-title">Scaner ing Vicente Monroy</div>
-        <div class="brand-sub">CONTROL ACADEMICO QR v4.4</div>
+        <div class="brand-sub">CONTROL ACADEMICO QR v4.5</div>
       </div>
       <div class="topbar-actions">
-        <button id="navInicio" class="pill-btn active" type="button" onclick="irVista('inicio')">Inicio</button>
-        <button id="navGrupos" class="pill-btn" type="button" onclick="irVista('grupos')">Grupos</button>
+        <button id="navInicio" class="pill-btn active" type="button">Inicio</button>
+        <button id="navGrupos" class="pill-btn" type="button">Grupos</button>
       </div>
     </div>
 
@@ -542,17 +542,17 @@
 
       <div class="section-label">2. Elige asistencia o calificar</div>
       <div class="action-sq-row">
-        <button id="btnAccionAsist" class="action-sq-btn asist active" type="button" onclick="elegirAccion('asistencia')">
+        <button id="btnAccionAsist" class="action-sq-btn asist active" type="button">
           <span>ASISTENCIA</span>
           <span style="font-size:0.7rem;font-weight:600;color:#a7f3d0;">Pase de lista</span>
         </button>
-        <button id="btnAccionCalif" class="action-sq-btn calif" type="button" onclick="elegirAccion('calificar')">
+        <button id="btnAccionCalif" class="action-sq-btn calif" type="button">
           <span>CALIFICAR</span>
           <span style="font-size:0.7rem;font-weight:600;color:#bfdbfe;">Escala 5 a 10</span>
         </button>
       </div>
 
-      <button id="btnAbrirEscaner" class="go-btn" type="button" onclick="iniciarSesionEscaneo()" disabled>
+      <button id="btnAbrirEscaner" class="go-btn" type="button" disabled>
         ABRIR ESCANER
       </button>
     </div>
@@ -564,8 +564,8 @@
         </div>
         <div class="counter-pill" id="contadorVivo">0 / 0</div>
         <div class="mini-ctrl-group">
-          <button id="btnFlash" class="mini-btn" type="button" onclick="toggleFlash()">Flash</button>
-          <button id="btnSonido" class="mini-btn" type="button" onclick="toggleSonido()">Audio</button>
+          <button id="btnFlash" class="mini-btn" type="button">Flash</button>
+          <button id="btnSonido" class="mini-btn" type="button">Audio</button>
         </div>
       </div>
 
@@ -589,8 +589,8 @@
       </div>
 
       <div class="bottom-actions">
-        <button class="close-list-btn" type="button" onclick="cerrarPaseLista()">Cerrar pase / Faltantes</button>
-        <button class="stop-cam-btn" type="button" onclick="salirEscaner()">Detener / Inicio</button>
+        <button id="btnCerrarPase" class="close-list-btn" type="button">Cerrar pase / Faltantes</button>
+        <button id="btnSalirEscaner" class="stop-cam-btn" type="button">Detener / Inicio</button>
       </div>
     </div>
 
@@ -599,7 +599,7 @@
         <div class="section-label">+ Anadir nuevo grupo</div>
         <div class="admin-row">
           <input type="text" id="inputNuevoGrupo" placeholder="Ej. 101, 3A, Vespertino" />
-          <button class="btn-add" type="button" onclick="crearGrupo()">+ Anadir</button>
+          <button id="btnCrearGrupo" class="btn-add" type="button">+ Anadir</button>
         </div>
       </div>
 
@@ -610,8 +610,8 @@
           <input type="text" id="inputRenombrarGrupo" placeholder="Nuevo nombre" />
         </div>
         <div class="admin-row">
-          <button class="btn-edit" style="flex:1;" type="button" onclick="editarGrupo()">Editar nombre</button>
-          <button class="btn-del" style="flex:1;" type="button" onclick="eliminarGrupo()">Eliminar grupo</button>
+          <button id="btnEditarGrupo" class="btn-edit" style="flex:1;" type="button">Editar nombre</button>
+          <button id="btnEliminarGrupo" class="btn-del" style="flex:1;" type="button">Eliminar grupo</button>
         </div>
       </div>
 
@@ -624,7 +624,7 @@
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <strong style="font-size:0.95rem;">Cierre de pase de lista</strong>
-        <button class="pill-btn" type="button" onclick="cerrarModalFaltantes()">Cerrar</button>
+        <button id="btnCerrarModal" class="pill-btn" type="button">Cerrar</button>
       </div>
       <div id="resumenFaltantes" style="font-size:0.82rem;color:#93c5fd;font-weight:700;"></div>
       <div id="listaFaltantes" class="modal-list"></div>
@@ -634,7 +634,7 @@
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbyaKdAL0C-kcdlF69BMdMovshgesbARdJmiA1VRE2AKpNLtY1JL6_FN8cj7GMciZBg1/exec";
   const TOKEN = "Lasmonas12";
-  const STORAGE_GRUPOS_KEY = "grupos_v44";
+  const STORAGE_GRUPOS_KEY = "grupos_v45";
 
   let gruposDisponibles = [];
   let grupoSeleccionado = "";
@@ -661,19 +661,23 @@
   const canvas = document.getElementById("canvas");
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
 
+  window.addEventListener("error", function (ev) {
+    alert("Error en pagina: " + (ev.message || "desconocido"));
+  });
+
   const gridNotas = document.getElementById("gridNotas5a10");
   for (let n = 5; n <= 10; n++) {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "grade-sq" + (n === 10 ? " selected" : "");
     b.textContent = n;
-    b.onclick = () => {
+    b.addEventListener("click", () => {
       calificacionSeleccionada = n;
       document.getElementById("lblNotaActiva").textContent = n;
       document.querySelectorAll(".grade-sq").forEach(x => x.classList.remove("selected"));
       b.classList.add("selected");
       feedbackVisual("ok", `Nota activa: ${n}`, false, false);
-    };
+    });
     gridNotas.appendChild(b);
   }
 
@@ -736,10 +740,12 @@
     grid.innerHTML = "";
 
     if (!gruposDisponibles.length) {
-      grid.innerHTML = `<button type="button" class="sq-btn" style="grid-column:span 3;aspect-ratio:auto;padding:18px;" onclick="irVista('grupos')">
+      grid.innerHTML = `<button id="btnIrCrearGrupo" type="button" class="sq-btn" style="grid-column:span 3;aspect-ratio:auto;padding:18px;">
         <span class="sq-title">+ Crear grupo</span>
         <span class="sq-sub">Ve al menu Grupos</span>
       </button>`;
+      const bIr = document.getElementById("btnIrCrearGrupo");
+      if (bIr) bIr.addEventListener("click", () => irVista("grupos"));
       document.getElementById("btnAbrirEscaner").disabled = true;
       return;
     }
@@ -749,11 +755,11 @@
       btn.type = "button";
       btn.className = "sq-btn" + (g === grupoSeleccionado ? " selected" : "");
       btn.innerHTML = `<span class="sq-title">${escapeHtml(g)}</span><span class="sq-sub">Grupo</span>`;
-      btn.onclick = () => {
+      btn.addEventListener("click", () => {
         grupoSeleccionado = g;
         renderGruposInicio();
         document.getElementById("btnAbrirEscaner").disabled = false;
-      };
+      });
       grid.appendChild(btn);
     });
 
@@ -788,7 +794,10 @@
   async function crearGrupo() {
     const inp = document.getElementById("inputNuevoGrupo");
     const nombre = inp.value.trim();
-    if (!nombre) return;
+    if (!nombre) {
+      alert("Escribe un nombre para el grupo.");
+      return;
+    }
 
     try {
       const resp = await fetch(API_URL, {
@@ -796,7 +805,8 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ token: TOKEN, accion: "crear_grupo", grupo: nombre })
       });
-      const data = await resp.json();
+      const text = await resp.text();
+      const data = JSON.parse(text);
       if (data.ok) {
         gruposDisponibles = data.grupos || [];
         guardarCacheGrupos(gruposDisponibles);
@@ -809,7 +819,7 @@
         alert(data.error || "No se pudo crear el grupo.");
       }
     } catch (err) {
-      alert("Error de conexion al crear grupo: " + err.message);
+      alert("Error al crear grupo: " + err.message);
     }
   }
 
@@ -817,7 +827,10 @@
     const sel = document.getElementById("selectGrupoAdmin");
     const actual = sel.value;
     const nuevo = document.getElementById("inputRenombrarGrupo").value.trim();
-    if (!actual || !nuevo) return;
+    if (!actual || !nuevo) {
+      alert("Selecciona un grupo y escribe el nuevo nombre.");
+      return;
+    }
 
     try {
       const resp = await fetch(API_URL, {
@@ -830,7 +843,8 @@
           grupoNuevo: nuevo
         })
       });
-      const data = await resp.json();
+      const text = await resp.text();
+      const data = JSON.parse(text);
       if (data.ok) {
         gruposDisponibles = data.grupos || [];
         guardarCacheGrupos(gruposDisponibles);
@@ -843,7 +857,7 @@
         alert(data.error || "No se pudo renombrar.");
       }
     } catch (err) {
-      alert("Error de conexion al renombrar: " + err.message);
+      alert("Error al renombrar: " + err.message);
     }
   }
 
@@ -859,7 +873,8 @@
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({ token: TOKEN, accion: "eliminar_grupo", grupo: objetivo })
       });
-      const data = await resp.json();
+      const text = await resp.text();
+      const data = JSON.parse(text);
       if (data.ok) {
         gruposDisponibles = data.grupos || [];
         guardarCacheGrupos(gruposDisponibles);
@@ -871,7 +886,7 @@
         alert(data.error || "No se pudo eliminar.");
       }
     } catch (err) {
-      alert("Error de conexion al eliminar: " + err.message);
+      alert("Error al eliminar: " + err.message);
     }
   }
 
@@ -1184,22 +1199,19 @@
     }[m]));
   }
 
-  window.addEventListener("error", function (ev) {
-    var dock = document.getElementById("statusDock");
-    var txt = document.getElementById("statusTexto");
-    if (dock && txt) {
-      dock.classList.remove("hidden");
-      dock.classList.add("err");
-      txt.textContent = "Error JS: " + (ev.message || "revisar consola");
-    }
-  });
-
-  document.addEventListener("DOMContentLoaded", function () {
-    var btnIni = document.getElementById("navInicio");
-    var btnGrp = document.getElementById("navGrupos");
-    if (btnIni) btnIni.addEventListener("click", function () { irVista("inicio"); });
-    if (btnGrp) btnGrp.addEventListener("click", function () { irVista("grupos"); });
-  });
+  document.getElementById("navInicio").addEventListener("click", () => irVista("inicio"));
+  document.getElementById("navGrupos").addEventListener("click", () => irVista("grupos"));
+  document.getElementById("btnAccionAsist").addEventListener("click", () => elegirAccion("asistencia"));
+  document.getElementById("btnAccionCalif").addEventListener("click", () => elegirAccion("calificar"));
+  document.getElementById("btnAbrirEscaner").addEventListener("click", iniciarSesionEscaneo);
+  document.getElementById("btnFlash").addEventListener("click", toggleFlash);
+  document.getElementById("btnSonido").addEventListener("click", toggleSonido);
+  document.getElementById("btnCerrarPase").addEventListener("click", cerrarPaseLista);
+  document.getElementById("btnSalirEscaner").addEventListener("click", salirEscaner);
+  document.getElementById("btnCrearGrupo").addEventListener("click", crearGrupo);
+  document.getElementById("btnEditarGrupo").addEventListener("click", editarGrupo);
+  document.getElementById("btnEliminarGrupo").addEventListener("click", eliminarGrupo);
+  document.getElementById("btnCerrarModal").addEventListener("click", cerrarModalFaltantes);
 
   cargarGrupos();
 </script>
