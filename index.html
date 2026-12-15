@@ -41,7 +41,6 @@
       color: var(--text);
     }
 
-    /* Borde difuminado reactivo por estado de escaneo */
     .screen-glow {
       position: fixed;
       inset: 0;
@@ -127,7 +126,6 @@
       flex-shrink: 0;
     }
 
-    /* Botones cuadrados grandes en inicio */
     .square-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -222,7 +220,6 @@
       cursor: not-allowed;
     }
 
-    /* Vista Escanner fija en 100dvh */
     .scanner-bar {
       display: flex;
       align-items: center;
@@ -397,7 +394,6 @@
       cursor: pointer;
     }
 
-    /* Vista Administrador de Grupos */
     .admin-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -477,7 +473,6 @@
       font-size: 0.9rem;
     }
 
-    /* Modal de faltantes */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -526,7 +521,7 @@
     <div class="topbar">
       <div>
         <div class="brand-title">Scaner ing Vicente Monroy</div>
-        <div class="brand-sub">CONTROL ACADEMICO QR v4.0</div>
+        <div class="brand-sub">CONTROL ACADEMICO QR v4.2</div>
       </div>
       <div class="topbar-actions">
         <button id="navInicio" class="pill-btn active" onclick="irVista('inicio')">Inicio</button>
@@ -534,7 +529,6 @@
       </div>
     </div>
 
-    <!-- VISTA 1: SELECCION DE GRUPO Y ACCION -->
     <div id="vistaInicio" class="view">
       <div class="section-label">1. Selecciona tu grupo</div>
       <div id="gridGruposInicio" class="square-grid">
@@ -558,7 +552,6 @@
       </button>
     </div>
 
-    <!-- VISTA 2: ESCANER RAPIDO -->
     <div id="vistaEscaner" class="view hidden">
       <div class="scanner-bar">
         <div style="font-size:0.82rem;font-weight:800;">
@@ -596,7 +589,6 @@
       </div>
     </div>
 
-    <!-- VISTA 3: MENU GRUPOS (+ ANADIR, EDITAR, ELIMINAR) -->
     <div id="vistaGrupos" class="view hidden">
       <div class="admin-card">
         <div class="section-label">+ Anadir nuevo grupo</div>
@@ -623,7 +615,6 @@
     </div>
   </div>
 
-  <!-- MODAL DE CIERRE DE PASE DE LISTA Y FALTANTES -->
   <div id="modalFaltantes" class="modal-backdrop hidden">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -638,6 +629,7 @@
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbxwZNjk9c5EsSIibTOAIu3uQZ1SoLLJOig3ZPQEIUY-athDN0yaU4smRPNHzZRTyOHC/exec";
   const TOKEN = "Lasmonas12";
+  const STORAGE_GRUPOS_KEY = "grupos_v42";
 
   let gruposDisponibles = [];
   let grupoSeleccionado = "";
@@ -657,7 +649,6 @@
   let flashEncendido = false;
   let glowTimer = null;
 
-  // Cola asincrona para acelerar el escaneo sin esperar a Google Sheets
   const colaEnvios = [];
   let procesandoCola = false;
 
@@ -665,7 +656,6 @@
   const canvas = document.getElementById("canvas");
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
 
-  // Construir botones cuadrados de calificacion 5 a 10
   const gridNotas = document.getElementById("gridNotas5a10");
   for (let n = 5; n <= 10; n++) {
     const b = document.createElement("button");
@@ -679,6 +669,22 @@
       feedbackVisual("ok", `Nota activa: ${n}`, false, false);
     };
     gridNotas.appendChild(b);
+  }
+
+  function guardarCacheGrupos(lista) {
+    try {
+      localStorage.setItem(STORAGE_GRUPOS_KEY, JSON.stringify(lista));
+    } catch (_) {}
+  }
+
+  function leerCacheGrupos() {
+    try {
+      const raw = localStorage.getItem(STORAGE_GRUPOS_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
   }
 
   function irVista(vista) {
@@ -698,11 +704,16 @@
   }
 
   async function cargarGrupos() {
+    gruposDisponibles = leerCacheGrupos();
+    renderGruposInicio();
+    renderAdminGrupos();
+
     try {
       const resp = await fetch(`${API_URL}?accion=grupos&t=${Date.now()}`);
       const data = await resp.json();
       if (data.ok && Array.isArray(data.grupos)) {
         gruposDisponibles = data.grupos;
+        guardarCacheGrupos(gruposDisponibles);
         if (grupoSeleccionado && !gruposDisponibles.includes(grupoSeleccionado)) {
           grupoSeleccionado = "";
         }
@@ -780,6 +791,7 @@
     const data = await resp.json();
     if (data.ok) {
       gruposDisponibles = data.grupos || [];
+      guardarCacheGrupos(gruposDisponibles);
       grupoSeleccionado = data.grupo || nombre;
       inp.value = "";
       renderGruposInicio();
@@ -809,6 +821,7 @@
     const data = await resp.json();
     if (data.ok) {
       gruposDisponibles = data.grupos || [];
+      guardarCacheGrupos(gruposDisponibles);
       if (grupoSeleccionado === actual) grupoSeleccionado = nuevo;
       document.getElementById("inputRenombrarGrupo").value = "";
       renderGruposInicio();
@@ -833,6 +846,7 @@
     const data = await resp.json();
     if (data.ok) {
       gruposDisponibles = data.grupos || [];
+      guardarCacheGrupos(gruposDisponibles);
       if (grupoSeleccionado === objetivo) grupoSeleccionado = "";
       renderGruposInicio();
       renderAdminGrupos();
@@ -862,7 +876,6 @@
     irVista("escaner");
     actualizarContador();
 
-    // Cargar lista local de alumnos del grupo en segundo plano para contador y faltantes
     fetch(`${API_URL}?accion=alumnos&grupo=${encodeURIComponent(grupoSeleccionado)}&t=${Date.now()}`)
       .then(r => r.json())
       .then(d => {
@@ -947,7 +960,6 @@
     document.getElementById("btnSonido").classList.toggle("on", !audioHabilitado);
   }
 
-  // Leer solo el recuadro central para ganar velocidad de procesamiento
   function cicloLectura() {
     if (!camaraActiva) return;
 
@@ -968,7 +980,6 @@
       if (code && code.data) {
         const limpio = code.data.trim();
         const ahora = Date.now();
-        // Evitar doble lectura accidental del mismo QR en menos de 950 ms
         if (limpio && (limpio !== ultimoCodigoLeido || ahora - ultimoTiempoLectura > 950)) {
           ultimoCodigoLeido = limpio;
           ultimoTiempoLectura = ahora;
@@ -1000,7 +1011,6 @@
       payload.calificacion = calificacionSeleccionada;
     }
 
-    // Marcar localmente de inmediato para contador y faltantes sin esperar red
     escaneadosSet.add(codigoLeido.toLowerCase());
     actualizarContador();
     feedbackVisual("ok", `Registrado: ${etiquetaAlumno}`, false, true);
@@ -1153,7 +1163,7 @@
 
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, m => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
     }[m]));
   }
 
