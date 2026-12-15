@@ -2,85 +2,418 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scaner ing Vicente Monroy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Scanner ing Vicente Monroy</title>
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <style>
+    :root {
+      --bg-top: #070d19;
+      --bg-bottom: #0b1324;
+      --panel: rgba(17, 27, 46, 0.92);
+      --panel-soft: rgba(24, 38, 65, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #2563eb;
+      --blue-bright: #3b82f6;
+      --green: #10b981;
+      --orange: #f97316;
+      --red: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: rgba(59, 130, 246, 0.2);
+    }
+
     body {
       margin: 0;
-      padding: 16px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
+      padding: max(16px, env(safe-area-inset-top)) 14px max(28px, env(safe-area-inset-bottom)) 14px;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #132342 0%, var(--bg-top) 45%, var(--bg-bottom) 100%);
+      color: var(--text);
     }
+
+    /* Borde difuminado en pantalla completa según resultado */
+    .screen-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+    .screen-glow.ok {
+      opacity: 1;
+      box-shadow:
+        inset 0 0 42px 14px rgba(16, 185, 129, 0.78),
+        inset 0 0 90px 24px rgba(16, 185, 129, 0.38);
+    }
+    .screen-glow.warn {
+      opacity: 1;
+      box-shadow:
+        inset 0 0 42px 14px rgba(249, 115, 22, 0.82),
+        inset 0 0 90px 24px rgba(249, 115, 22, 0.42);
+    }
+    .screen-glow.err {
+      opacity: 1;
+      box-shadow:
+        inset 0 0 42px 14px rgba(239, 68, 68, 0.84),
+        inset 0 0 90px 24px rgba(239, 68, 68, 0.44);
+    }
+
     .container {
+      position: relative;
+      z-index: 1;
       max-width: 520px;
       margin: 0 auto;
     }
-    .nav {
+
+    .header {
       display: flex;
-      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       margin-bottom: 14px;
     }
+
+    .title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin-top: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #60a5fa;
+    }
+
+    .counter-badge {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #38bdf8;
+      font-size: 0.85rem;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(10, 17, 31, 0.85);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
     button {
-      padding: 10px 14px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: #1e293b;
-      color: #f8fafc;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-soft);
+      color: var(--text);
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    button.active {
-      background: #2563eb;
-      border-color: #60a5fa;
+
+    button:active {
+      transform: scale(0.98);
     }
+
+    .nav button {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+
+    .nav button.active {
+      background: linear-gradient(180deg, var(--blue-bright), var(--blue));
+      border-color: rgba(147, 197, 253, 0.35);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
     .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
     }
-    .hidden {
-      display: none;
+
+    .card-top-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
     }
-    input, select {
-      padding: 9px 10px;
+
+    .card-title {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .mini-pill {
+      padding: 5px 10px;
       border-radius: 8px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
     }
+
+    .mini-pill.on {
+      background: rgba(217, 119, 6, 0.28);
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(7, 13, 25, 0.85);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--blue-bright);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
     .row {
       display: flex;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
+
+    .row:first-child {
+      margin-top: 0;
+    }
+
     .row > * {
       flex: 1;
       min-width: 0;
     }
+
+    #btnModoAsist.active {
+      background: linear-gradient(180deg, #10b981, #059669);
+      border-color: rgba(110, 231, 183, 0.45);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+    }
+
+    #btnModoCalif.active {
+      background: linear-gradient(180deg, var(--blue-bright), var(--blue));
+      border-color: rgba(147, 197, 253, 0.45);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.32);
+    }
+
+    #btnIniciarCam {
+      background: linear-gradient(180deg, #1d4ed8, #1e40af);
+      border-color: rgba(147, 197, 253, 0.3);
+    }
+
+    #btnDetenerCam {
+      background: rgba(127, 29, 29, 0.45);
+      border-color: rgba(248, 113, 113, 0.35);
+      color: #fecaca;
+    }
+
+    #btnCerrarPase {
+      width: 100%;
+      margin-top: 10px;
+      background: rgba(49, 46, 129, 0.65);
+      border-color: rgba(129, 140, 248, 0.45);
+      color: #e0e7ff;
+    }
+
+    #btnCrearGrupo {
+      flex: 0 0 auto;
+      background: linear-gradient(180deg, #10b981, #059669);
+      border-color: rgba(110, 231, 183, 0.4);
+      color: #fff;
+    }
+
+    #btnEditarGrupo {
+      background: linear-gradient(180deg, #d97706, #b45309);
+      border-color: rgba(252, 211, 77, 0.35);
+      color: #fff;
+    }
+
+    #btnEliminarGrupo {
+      background: rgba(153, 27, 27, 0.65);
+      border-color: rgba(248, 113, 113, 0.4);
+      color: #fee2e2;
+    }
+
+    .camera-box {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #050811;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
     video {
       width: 100%;
-      max-height: 300px;
-      background: #000;
-      border-radius: 10px;
-      margin-top: 10px;
+      height: 260px;
+      object-fit: cover;
+      display: block;
     }
+
+    .camera-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(15, 23, 42, 0.55) 0%, rgba(5, 8, 17, 0.92) 100%);
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
     #estado {
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 8px;
-      background: #0f172a;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
       border-left: 4px solid #38bdf8;
       font-size: 0.9rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    #estado.ok {
+      border-left-color: var(--green);
+      background: rgba(16, 185, 129, 0.14);
+    }
+    #estado.warn {
+      border-left-color: var(--orange);
+      background: rgba(249, 115, 22, 0.16);
+    }
+    #estado.err {
+      border-left-color: var(--red);
+      background: rgba(239, 68, 68, 0.16);
+    }
+
+    .groups-pill-list {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .group-chip {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(37, 99, 235, 0.16);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      color: #dbeafe;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Modal de faltantes */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(2, 6, 23, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      max-height: 80vh;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .faltante-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(24, 38, 65, 0.85);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
+  <div id="screenGlow" class="screen-glow"></div>
+
   <div class="container">
-    <h3 style="margin:0 0 10px 0;">Scaner ing Vicente Monroy</h3>
+    <div class="header">
+      <div>
+        <h3 class="title">Scaner ing Vicente Monroy</h3>
+        <div class="subtitle">Control Académico · QR & Sheets</div>
+      </div>
+      <div id="contadorVivo" class="counter-badge">0 / 0</div>
+    </div>
 
     <div class="nav">
       <button id="tabInicio" class="active" type="button">Inicio</button>
@@ -90,7 +423,14 @@
     <!-- VISTA INICIO / ESCANER -->
     <div id="vistaInicio">
       <div class="card">
-        <label for="selGrupo">Grupo:</label>
+        <div class="card-top-line">
+          <label class="card-title" for="selGrupo">Grupo asignado</label>
+          <div style="display:flex;gap:6px;">
+            <button id="btnFlash" class="mini-pill" type="button">Flash</button>
+            <button id="btnSonido" class="mini-pill" type="button">Audio</button>
+          </div>
+        </div>
+
         <div class="row">
           <select id="selGrupo"><option value="">Cargando...</option></select>
         </div>
@@ -115,12 +455,17 @@
         </div>
 
         <div class="row">
-          <button id="btnIniciarCam" type="button">Iniciar camara</button>
-          <button id="btnDetenerCam" type="button">Detener camara</button>
+          <button id="btnIniciarCam" type="button">Iniciar cámara</button>
+          <button id="btnDetenerCam" type="button">Detener cámara</button>
         </div>
+
+        <button id="btnCerrarPase" type="button">Cerrar pase de lista / Ver faltantes</button>
       </div>
 
-      <video id="video" playsinline muted autoplay></video>
+      <div class="camera-box">
+        <video id="video" playsinline muted autoplay></video>
+        <div id="camOverlay" class="camera-overlay">Cámara en espera</div>
+      </div>
       <canvas id="canvas" class="hidden"></canvas>
       <div id="estado">Listo.</div>
     </div>
@@ -128,15 +473,15 @@
     <!-- VISTA GRUPOS -->
     <div id="vistaGrupos" class="hidden">
       <div class="card">
-        <strong>+ Anadir grupo</strong>
+        <span class="card-title">+ Añadir grupo</span>
         <div class="row">
           <input id="txtNuevoGrupo" type="text" placeholder="Nombre del grupo (ej. 101)" />
-          <button id="btnCrearGrupo" type="button">+ Anadir</button>
+          <button id="btnCrearGrupo" type="button">+ Añadir</button>
         </div>
       </div>
 
       <div class="card">
-        <strong>Editar o eliminar grupo</strong>
+        <span class="card-title">Editar o eliminar grupo</span>
         <div class="row">
           <select id="selGrupoAdmin"></select>
           <input id="txtNuevoNombre" type="text" placeholder="Nuevo nombre" />
@@ -148,9 +493,23 @@
       </div>
 
       <div class="card">
-        <strong>Grupos en Sheets</strong>
-        <div id="listaGruposTexto" style="margin-top:8px;font-size:0.9rem;color:#cbd5e1;">-</div>
+        <span class="card-title">Grupos en Sheets</span>
+        <div id="listaGruposTexto" class="groups-pill-list">
+          <span style="color:var(--muted);font-size:0.88rem;">Cargando...</span>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL FALTANTES -->
+  <div id="modalFaltantes" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong>Cierre de pase de lista</strong>
+        <button id="btnCerrarModal" type="button" style="padding:6px 12px;font-size:0.82rem;">Cerrar</button>
+      </div>
+      <div id="resumenFaltantes" style="font-size:0.85rem;font-weight:700;color:#93c5fd;"></div>
+      <div id="listaFaltantes" class="modal-list"></div>
     </div>
   </div>
 
@@ -166,12 +525,164 @@
   let ultimoCode = "";
   let ultimoTime = 0;
 
+  let alumnosGrupo = [];
+  let escaneadosSet = new Set();
+
+  let audioActivo = true;
+  let flashActivo = false;
+  let glowTimer = null;
+
   const video = document.getElementById("video");
   const canvas = document.getElementById("canvas");
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
 
-  function setEstado(msg) {
-    document.getElementById("estado").textContent = msg;
+  function actualizarContador() {
+    const total = alumnosGrupo.length;
+    const hechos = escaneadosSet.size;
+    document.getElementById("contadorVivo").textContent = total > 0 ? `${hechos} / ${total}` : `${hechos} esc.`;
+  }
+
+  async function cargarAlumnosGrupoActual() {
+    const grupo = document.getElementById("selGrupo").value;
+    alumnosGrupo = [];
+    escaneadosSet.clear();
+    actualizarContador();
+
+    if (!grupo) return;
+
+    try {
+      const res = await fetch(`${API_URL}?accion=alumnos&grupo=${encodeURIComponent(grupo)}&t=${Date.now()}`);
+      const data = await res.json();
+      if (data.ok && Array.isArray(data.alumnos)) {
+        alumnosGrupo = data.alumnos;
+        actualizarContador();
+      }
+    } catch (_) {}
+  }
+
+  function feedbackResultado(tipo, msg) {
+    const estadoEl = document.getElementById("estado");
+    const glowEl = document.getElementById("screenGlow");
+
+    estadoEl.textContent = msg;
+    estadoEl.className = "";
+    glowEl.className = "screen-glow";
+
+    if (tipo === "ok") {
+      estadoEl.classList.add("ok");
+      glowEl.classList.add("ok");
+      sonar(920, 95);
+      vibrar(45);
+    } else if (tipo === "warn") {
+      estadoEl.classList.add("warn");
+      glowEl.classList.add("warn");
+      sonar(460, 170);
+      vibrar([65, 40, 65]);
+    } else if (tipo === "err") {
+      estadoEl.classList.add("err");
+      glowEl.classList.add("err");
+      sonar(220, 260);
+      vibrar([95, 50, 95]);
+    } else {
+      estadoEl.textContent = msg;
+    }
+
+    if (glowTimer) clearTimeout(glowTimer);
+    if (tipo === "ok" || tipo === "warn" || tipo === "err") {
+      glowTimer = setTimeout(() => {
+        glowEl.className = "screen-glow";
+      }, 650);
+    }
+  }
+
+  function sonar(freq, ms) {
+    if (!audioActivo) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const ac = new AudioCtx();
+      const osc = ac.createOscillator();
+      const gain = ac.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.value = 0.14;
+      osc.connect(gain);
+      gain.connect(ac.destination);
+      osc.start();
+      setTimeout(() => {
+        osc.stop();
+        ac.close();
+      }, ms);
+    } catch (_) {}
+  }
+
+  function vibrar(patron) {
+    try {
+      if (navigator.vibrate) navigator.vibrate(patron);
+    } catch (_) {}
+  }
+
+  function toggleSonido() {
+    audioActivo = !audioActivo;
+    document.getElementById("btnSonido").classList.toggle("on", !audioActivo);
+    document.getElementById("btnSonido").textContent = audioActivo ? "Audio" : "Mute";
+  }
+
+  async function toggleFlash() {
+    if (!stream) {
+      feedbackResultado("err", "Inicia la cámara para usar el flash.");
+      return;
+    }
+    const track = stream.getVideoTracks()[0];
+    if (!track || !track.getCapabilities) {
+      feedbackResultado("err", "Flash no disponible en este dispositivo.");
+      return;
+    }
+    const caps = track.getCapabilities();
+    if (!caps.torch) {
+      feedbackResultado("err", "Este lente no soporta flash.");
+      return;
+    }
+    flashActivo = !flashActivo;
+    try {
+      await track.applyConstraints({ advanced: [{ torch: flashActivo }] });
+      document.getElementById("btnFlash").classList.toggle("on", flashActivo);
+    } catch (_) {
+      flashActivo = false;
+      document.getElementById("btnFlash").classList.remove("on");
+      feedbackResultado("err", "No se pudo activar el flash.");
+    }
+  }
+
+  function abrirFaltantes() {
+    const grupo = document.getElementById("selGrupo").value || "-";
+    const resumen = document.getElementById("resumenFaltantes");
+    const lista = document.getElementById("listaFaltantes");
+    lista.innerHTML = "";
+
+    if (!alumnosGrupo.length) {
+      resumen.textContent = `Grupo ${grupo} · Escaneados: ${escaneadosSet.size}`;
+      lista.innerHTML = `<div class="faltante-item"><span>No hay alumnos cargados en la hoja del grupo.</span></div>`;
+    } else {
+      const faltantes = alumnosGrupo.filter(a => !escaneadosSet.has(String(a.id).trim().toLowerCase()));
+      resumen.textContent = `Grupo ${grupo}: ${escaneadosSet.size} presentes · ${faltantes.length} faltantes`;
+
+      if (!faltantes.length) {
+        lista.innerHTML = `<div class="faltante-item"><span>Todos los alumnos están presentes.</span></div>`;
+      } else {
+        faltantes.forEach(f => {
+          const row = document.createElement("div");
+          row.className = "faltante-item";
+          row.innerHTML = `<strong>${escapeHtml(f.id)}</strong><span>${escapeHtml(f.nombre)}</span>`;
+          lista.appendChild(row);
+        });
+      }
+    }
+
+    document.getElementById("modalFaltantes").classList.remove("hidden");
+  }
+
+  function cerrarFaltantes() {
+    document.getElementById("modalFaltantes").classList.add("hidden");
   }
 
   function mostrarVista(v) {
@@ -198,11 +709,15 @@
     const prev = sel1.value;
     sel1.innerHTML = "";
     sel2.innerHTML = "";
+    txt.innerHTML = "";
 
     if (!grupos.length) {
       sel1.innerHTML = '<option value="">Sin grupos</option>';
       sel2.innerHTML = '<option value="">Sin grupos</option>';
-      txt.textContent = "Aun no hay grupos.";
+      txt.innerHTML = '<span style="color:var(--muted);font-size:0.88rem;">Aún no hay grupos.</span>';
+      alumnosGrupo = [];
+      escaneadosSet.clear();
+      actualizarContador();
       return;
     }
 
@@ -216,10 +731,15 @@
       o2.value = g;
       o2.textContent = g;
       sel2.appendChild(o2);
+
+      const chip = document.createElement("span");
+      chip.className = "group-chip";
+      chip.textContent = g;
+      txt.appendChild(chip);
     });
 
     if (prev && grupos.includes(prev)) sel1.value = prev;
-    txt.textContent = grupos.join(" · ");
+    cargarAlumnosGrupoActual();
   }
 
   async function cargarGrupos() {
@@ -231,7 +751,7 @@
         pintarGrupos();
       }
     } catch (err) {
-      setEstado("Error cargando grupos: " + err.message);
+      feedbackResultado("err", "Error cargando grupos: " + err.message);
     }
   }
 
@@ -319,23 +839,27 @@
       });
       video.srcObject = stream;
       await video.play();
+      document.getElementById("camOverlay").classList.add("hidden");
       escaneando = true;
-      setEstado("Camara activa en grupo: " + grupo);
+      feedbackResultado("", "Cámara activa en grupo: " + grupo);
       loopQR();
     } catch (err) {
-      setEstado("Error camara: " + err.message);
+      feedbackResultado("err", "Error cámara: " + err.message);
     }
   }
 
   function detenerCamara() {
     escaneando = false;
+    flashActivo = false;
+    document.getElementById("btnFlash").classList.remove("on");
     if (rafId) cancelAnimationFrame(rafId);
     if (stream) {
       stream.getTracks().forEach(t => t.stop());
       stream = null;
     }
     video.srcObject = null;
-    setEstado("Camara detenida.");
+    document.getElementById("camOverlay").classList.remove("hidden");
+    feedbackResultado("", "Cámara detenida.");
   }
 
   function loopQR() {
@@ -368,7 +892,7 @@
       payload.calificacion = Number(document.getElementById("selNota").value);
     }
 
-    setEstado("Enviando " + idAlumno + "...");
+    feedbackResultado("", "Enviando " + idAlumno + "...");
     try {
       const res = await fetch(API_URL, {
         method: "POST",
@@ -376,24 +900,40 @@
         body: JSON.stringify(payload)
       });
       const data = await res.json();
+
       if (!data.ok) {
-        setEstado("Error: " + (data.error || "fallo al registrar"));
+        feedbackResultado("err", "Error: " + (data.error || "fallo al registrar"));
       } else if (data.duplicado) {
-        setEstado("Ya registrado: " + data.alumno);
+        escaneadosSet.add(String(data.id || idAlumno).trim().toLowerCase());
+        actualizarContador();
+        feedbackResultado("warn", data.mensaje || ("Ya registrado: " + data.alumno));
       } else {
-        setEstado("OK: " + data.alumno + (data.valor ? " (" + data.valor + ")" : ""));
+        escaneadosSet.add(String(data.id || idAlumno).trim().toLowerCase());
+        actualizarContador();
+        feedbackResultado("ok", "OK: " + data.alumno + (data.valor ? " (" + data.valor + ")" : ""));
       }
     } catch (err) {
-      setEstado("Error red: " + err.message);
+      feedbackResultado("err", "Error red: " + err.message);
     }
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, m => ({
+      "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
+    }[m]));
   }
 
   document.getElementById("tabInicio").addEventListener("click", () => mostrarVista("inicio"));
   document.getElementById("tabGrupos").addEventListener("click", () => mostrarVista("grupos"));
+  document.getElementById("selGrupo").addEventListener("change", cargarAlumnosGrupoActual);
   document.getElementById("btnModoAsist").addEventListener("click", () => setModo("asistencia"));
   document.getElementById("btnModoCalif").addEventListener("click", () => setModo("calificar"));
   document.getElementById("btnIniciarCam").addEventListener("click", iniciarCamara);
   document.getElementById("btnDetenerCam").addEventListener("click", detenerCamara);
+  document.getElementById("btnFlash").addEventListener("click", toggleFlash);
+  document.getElementById("btnSonido").addEventListener("click", toggleSonido);
+  document.getElementById("btnCerrarPase").addEventListener("click", abrirFaltantes);
+  document.getElementById("btnCerrarModal").addEventListener("click", cerrarFaltantes);
   document.getElementById("btnCrearGrupo").addEventListener("click", crearGrupo);
   document.getElementById("btnEditarGrupo").addEventListener("click", editarGrupo);
   document.getElementById("btnEliminarGrupo").addEventListener("click", eliminarGrupo);
