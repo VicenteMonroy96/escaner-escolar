@@ -20,15 +20,12 @@
       --err: #ef4444;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --glow-color: transparent;
-      --glow-opacity: 0;
     }
 
     * {
       box-sizing: border-box;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
+      -webkit-tap-highlight-color: rgba(59, 130, 246, 0.25);
     }
 
     html, body {
@@ -41,16 +38,29 @@
       color: var(--text);
     }
 
+    input, select, button {
+      font-size: 16px;
+    }
+
     .screen-glow {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 90;
-      opacity: var(--glow-opacity);
-      transition: opacity 0.28s ease;
-      box-shadow:
-        inset 0 0 38px 12px var(--glow-color),
-        inset 0 0 85px 20px color-mix(in srgb, var(--glow-color) 55%, transparent);
+      z-index: 50;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .screen-glow.ok {
+      opacity: 1;
+      box-shadow: inset 0 0 42px 14px rgba(16, 185, 129, 0.72), inset 0 0 85px 20px rgba(16, 185, 129, 0.35);
+    }
+    .screen-glow.warn {
+      opacity: 1;
+      box-shadow: inset 0 0 42px 14px rgba(249, 115, 22, 0.78), inset 0 0 85px 20px rgba(249, 115, 22, 0.38);
+    }
+    .screen-glow.err {
+      opacity: 1;
+      box-shadow: inset 0 0 42px 14px rgba(239, 68, 68, 0.8), inset 0 0 85px 20px rgba(239, 68, 68, 0.4);
     }
 
     .app {
@@ -76,16 +86,14 @@
     .brand-title {
       font-size: 0.95rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
       color: #f1f5f9;
-      line-height: 1.1;
+      line-height: 1.15;
     }
 
     .brand-sub {
       font-size: 0.68rem;
       color: #60a5fa;
-      font-weight: 600;
-      letter-spacing: 0.03em;
+      font-weight: 700;
     }
 
     .topbar-actions {
@@ -98,8 +106,8 @@
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 0.78rem;
+      padding: 7px 12px;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -115,13 +123,15 @@
       flex-direction: column;
       gap: 8px;
     }
-    .hidden { display: none !important; }
+    .hidden {
+      display: none !important;
+    }
 
     .section-label {
       font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--muted);
       flex-shrink: 0;
     }
@@ -149,16 +159,14 @@
       gap: 4px;
       padding: 8px;
       cursor: pointer;
-      transition: transform 0.07s ease, background 0.12s ease, border-color 0.12s ease;
     }
-    .sq-btn:active { transform: scale(0.95); }
     .sq-btn.selected {
       background: #1e3a8a;
       border-color: #60a5fa;
       box-shadow: 0 0 0 1px #60a5fa inset;
     }
     .sq-title {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
       line-height: 1.1;
       text-align: center;
@@ -191,9 +199,7 @@
       justify-content: center;
       gap: 2px;
       cursor: pointer;
-      transition: transform 0.07s ease, background 0.12s ease;
     }
-    .action-sq-btn:active { transform: scale(0.96); }
     .action-sq-btn.asist.active {
       background: #065f46;
       border-color: #34d399;
@@ -212,7 +218,6 @@
       color: #fff;
       font-size: 1rem;
       font-weight: 800;
-      letter-spacing: 0.03em;
       cursor: pointer;
     }
     .go-btn:disabled {
@@ -251,7 +256,7 @@
       color: var(--text);
       border-radius: 8px;
       padding: 6px 8px;
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -282,7 +287,7 @@
       color: var(--text);
       border-radius: 8px;
       padding: 6px 9px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 600;
       outline: none;
     }
@@ -292,14 +297,13 @@
       gap: 5px;
     }
     .grade-sq {
-      aspect-ratio: 1 / 1;
-      max-height: 40px;
+      height: 38px;
       width: 100%;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 9px;
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -410,12 +414,13 @@
     }
     .admin-row input, .admin-row select {
       flex: 1;
+      min-width: 0;
       background: var(--bg);
       border: 1px solid #334155;
       color: var(--text);
       border-radius: 10px;
       padding: 9px 10px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       outline: none;
     }
     .btn-add {
@@ -425,7 +430,7 @@
       border-radius: 10px;
       padding: 9px 14px;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -436,7 +441,7 @@
       border-radius: 10px;
       padding: 9px 12px;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
     .btn-del {
@@ -446,7 +451,7 @@
       border-radius: 10px;
       padding: 9px 12px;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       cursor: pointer;
     }
 
@@ -521,11 +526,11 @@
     <div class="topbar">
       <div>
         <div class="brand-title">Scaner ing Vicente Monroy</div>
-        <div class="brand-sub">CONTROL ACADEMICO QR v4.2</div>
+        <div class="brand-sub">CONTROL ACADEMICO QR v4.3</div>
       </div>
       <div class="topbar-actions">
-        <button id="navInicio" class="pill-btn active" onclick="irVista('inicio')">Inicio</button>
-        <button id="navGrupos" class="pill-btn" onclick="irVista('grupos')">Grupos</button>
+        <button id="navInicio" class="pill-btn active" type="button" onclick="irVista('inicio')">Inicio</button>
+        <button id="navGrupos" class="pill-btn" type="button" onclick="irVista('grupos')">Grupos</button>
       </div>
     </div>
 
@@ -537,17 +542,17 @@
 
       <div class="section-label">2. Elige asistencia o calificar</div>
       <div class="action-sq-row">
-        <button id="btnAccionAsist" class="action-sq-btn asist active" onclick="elegirAccion('asistencia')">
+        <button id="btnAccionAsist" class="action-sq-btn asist active" type="button" onclick="elegirAccion('asistencia')">
           <span>ASISTENCIA</span>
           <span style="font-size:0.7rem;font-weight:600;color:#a7f3d0;">Pase de lista</span>
         </button>
-        <button id="btnAccionCalif" class="action-sq-btn calif" onclick="elegirAccion('calificar')">
+        <button id="btnAccionCalif" class="action-sq-btn calif" type="button" onclick="elegirAccion('calificar')">
           <span>CALIFICAR</span>
           <span style="font-size:0.7rem;font-weight:600;color:#bfdbfe;">Escala 5 a 10</span>
         </button>
       </div>
 
-      <button id="btnAbrirEscaner" class="go-btn" onclick="iniciarSesionEscaneo()" disabled>
+      <button id="btnAbrirEscaner" class="go-btn" type="button" onclick="iniciarSesionEscaneo()" disabled>
         ABRIR ESCANER
       </button>
     </div>
@@ -559,8 +564,8 @@
         </div>
         <div class="counter-pill" id="contadorVivo">0 / 0</div>
         <div class="mini-ctrl-group">
-          <button id="btnFlash" class="mini-btn" onclick="toggleFlash()">Flash</button>
-          <button id="btnSonido" class="mini-btn" onclick="toggleSonido()">Audio</button>
+          <button id="btnFlash" class="mini-btn" type="button" onclick="toggleFlash()">Flash</button>
+          <button id="btnSonido" class="mini-btn" type="button" onclick="toggleSonido()">Audio</button>
         </div>
       </div>
 
@@ -584,8 +589,8 @@
       </div>
 
       <div class="bottom-actions">
-        <button class="close-list-btn" onclick="cerrarPaseLista()">Cerrar pase / Faltantes</button>
-        <button class="stop-cam-btn" onclick="salirEscaner()">Detener / Inicio</button>
+        <button class="close-list-btn" type="button" onclick="cerrarPaseLista()">Cerrar pase / Faltantes</button>
+        <button class="stop-cam-btn" type="button" onclick="salirEscaner()">Detener / Inicio</button>
       </div>
     </div>
 
@@ -594,7 +599,7 @@
         <div class="section-label">+ Anadir nuevo grupo</div>
         <div class="admin-row">
           <input type="text" id="inputNuevoGrupo" placeholder="Ej. 101, 3A, Vespertino" />
-          <button class="btn-add" onclick="crearGrupo()">+ Anadir</button>
+          <button class="btn-add" type="button" onclick="crearGrupo()">+ Anadir</button>
         </div>
       </div>
 
@@ -605,8 +610,8 @@
           <input type="text" id="inputRenombrarGrupo" placeholder="Nuevo nombre" />
         </div>
         <div class="admin-row">
-          <button class="btn-edit" style="flex:1;" onclick="editarGrupo()">Editar nombre</button>
-          <button class="btn-del" style="flex:1;" onclick="eliminarGrupo()">Eliminar grupo</button>
+          <button class="btn-edit" style="flex:1;" type="button" onclick="editarGrupo()">Editar nombre</button>
+          <button class="btn-del" style="flex:1;" type="button" onclick="eliminarGrupo()">Eliminar grupo</button>
         </div>
       </div>
 
@@ -619,7 +624,7 @@
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <strong style="font-size:0.95rem;">Cierre de pase de lista</strong>
-        <button class="pill-btn" onclick="cerrarModalFaltantes()">Cerrar</button>
+        <button class="pill-btn" type="button" onclick="cerrarModalFaltantes()">Cerrar</button>
       </div>
       <div id="resumenFaltantes" style="font-size:0.82rem;color:#93c5fd;font-weight:700;"></div>
       <div id="listaFaltantes" class="modal-list"></div>
@@ -629,7 +634,7 @@
 <script>
   const API_URL = "https://script.google.com/macros/s/AKfycbyaKdAL0C-kcdlF69BMdMovshgesbARdJmiA1VRE2AKpNLtY1JL6_FN8cj7GMciZBg1/exec";
   const TOKEN = "Lasmonas12";
-  const STORAGE_GRUPOS_KEY = "grupos_v42";
+  const STORAGE_GRUPOS_KEY = "grupos_v43";
 
   let gruposDisponibles = [];
   let grupoSeleccionado = "";
@@ -659,6 +664,7 @@
   const gridNotas = document.getElementById("gridNotas5a10");
   for (let n = 5; n <= 10; n++) {
     const b = document.createElement("button");
+    b.type = "button";
     b.className = "grade-sq" + (n === 10 ? " selected" : "");
     b.textContent = n;
     b.onclick = () => {
@@ -730,16 +736,17 @@
     grid.innerHTML = "";
 
     if (!gruposDisponibles.length) {
-      grid.innerHTML = `<div class="sq-btn" style="grid-column:span 3;aspect-ratio:auto;padding:18px;" onclick="irVista('grupos')">
+      grid.innerHTML = `<button type="button" class="sq-btn" style="grid-column:span 3;aspect-ratio:auto;padding:18px;" onclick="irVista('grupos')">
         <span class="sq-title">+ Crear grupo</span>
         <span class="sq-sub">Ve al menu Grupos</span>
-      </div>`;
+      </button>`;
       document.getElementById("btnAbrirEscaner").disabled = true;
       return;
     }
 
     gruposDisponibles.forEach(g => {
       const btn = document.createElement("button");
+      btn.type = "button";
       btn.className = "sq-btn" + (g === grupoSeleccionado ? " selected" : "");
       btn.innerHTML = `<span class="sq-title">${escapeHtml(g)}</span><span class="sq-sub">Grupo</span>`;
       btn.onclick = () => {
@@ -783,22 +790,26 @@
     const nombre = inp.value.trim();
     if (!nombre) return;
 
-    const resp = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ token: TOKEN, accion: "crear_grupo", grupo: nombre })
-    });
-    const data = await resp.json();
-    if (data.ok) {
-      gruposDisponibles = data.grupos || [];
-      guardarCacheGrupos(gruposDisponibles);
-      grupoSeleccionado = data.grupo || nombre;
-      inp.value = "";
-      renderGruposInicio();
-      renderAdminGrupos();
-      alert(`Grupo '${grupoSeleccionado}' creado en Google Sheets.`);
-    } else {
-      alert(data.error || "No se pudo crear el grupo.");
+    try {
+      const resp = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ token: TOKEN, accion: "crear_grupo", grupo: nombre })
+      });
+      const data = await resp.json();
+      if (data.ok) {
+        gruposDisponibles = data.grupos || [];
+        guardarCacheGrupos(gruposDisponibles);
+        grupoSeleccionado = data.grupo || nombre;
+        inp.value = "";
+        renderGruposInicio();
+        renderAdminGrupos();
+        alert(`Grupo '${grupoSeleccionado}' creado en Google Sheets.`);
+      } else {
+        alert(data.error || "No se pudo crear el grupo.");
+      }
+    } catch (err) {
+      alert("Error de conexion al crear grupo: " + err.message);
     }
   }
 
@@ -808,27 +819,31 @@
     const nuevo = document.getElementById("inputRenombrarGrupo").value.trim();
     if (!actual || !nuevo) return;
 
-    const resp = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        token: TOKEN,
-        accion: "renombrar_grupo",
-        grupoActual: actual,
-        grupoNuevo: nuevo
-      })
-    });
-    const data = await resp.json();
-    if (data.ok) {
-      gruposDisponibles = data.grupos || [];
-      guardarCacheGrupos(gruposDisponibles);
-      if (grupoSeleccionado === actual) grupoSeleccionado = nuevo;
-      document.getElementById("inputRenombrarGrupo").value = "";
-      renderGruposInicio();
-      renderAdminGrupos();
-      alert(`Grupo renombrado a '${nuevo}'.`);
-    } else {
-      alert(data.error || "No se pudo renombrar.");
+    try {
+      const resp = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          token: TOKEN,
+          accion: "renombrar_grupo",
+          grupoActual: actual,
+          grupoNuevo: nuevo
+        })
+      });
+      const data = await resp.json();
+      if (data.ok) {
+        gruposDisponibles = data.grupos || [];
+        guardarCacheGrupos(gruposDisponibles);
+        if (grupoSeleccionado === actual) grupoSeleccionado = nuevo;
+        document.getElementById("inputRenombrarGrupo").value = "";
+        renderGruposInicio();
+        renderAdminGrupos();
+        alert(`Grupo renombrado a '${nuevo}'.`);
+      } else {
+        alert(data.error || "No se pudo renombrar.");
+      }
+    } catch (err) {
+      alert("Error de conexion al renombrar: " + err.message);
     }
   }
 
@@ -838,21 +853,25 @@
     if (!objetivo) return;
     if (!confirm(`Eliminar el grupo '${objetivo}' y sus hojas de Asistencia y Calificaciones?`)) return;
 
-    const resp = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ token: TOKEN, accion: "eliminar_grupo", grupo: objetivo })
-    });
-    const data = await resp.json();
-    if (data.ok) {
-      gruposDisponibles = data.grupos || [];
-      guardarCacheGrupos(gruposDisponibles);
-      if (grupoSeleccionado === objetivo) grupoSeleccionado = "";
-      renderGruposInicio();
-      renderAdminGrupos();
-      alert(`Grupo '${objetivo}' eliminado.`);
-    } else {
-      alert(data.error || "No se pudo eliminar.");
+    try {
+      const resp = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ token: TOKEN, accion: "eliminar_grupo", grupo: objetivo })
+      });
+      const data = await resp.json();
+      if (data.ok) {
+        gruposDisponibles = data.grupos || [];
+        guardarCacheGrupos(gruposDisponibles);
+        if (grupoSeleccionado === objetivo) grupoSeleccionado = "";
+        renderGruposInicio();
+        renderAdminGrupos();
+        alert(`Grupo '${objetivo}' eliminado.`);
+      } else {
+        alert(data.error || "No se pudo eliminar.");
+      }
+    } catch (err) {
+      alert("Error de conexion al eliminar: " + err.message);
     }
   }
 
@@ -1013,7 +1032,7 @@
 
     escaneadosSet.add(codigoLeido.toLowerCase());
     actualizarContador();
-    feedbackVisual("ok", `Registrado: ${etiquetaAlumno}`, false, true);
+    feedbackVisual("ok", `Registrado: ${etiquetaAlumno}`, false, false);
 
     colaEnvios.push({ payload, etiquetaAlumno });
     actualizarColaBadge();
@@ -1108,30 +1127,28 @@
 
     txt.textContent = texto;
     dock.className = "status-dock";
+    glow.className = "screen-glow";
 
-    let colorHex = "#10b981";
     if (esError || estado === "err") {
       dock.classList.add("err");
-      colorHex = "#ef4444";
+      glow.classList.add("err");
       sonarBeep(220, 260);
       vibrar([90, 50, 90]);
     } else if (esDuplicado || estado === "warn") {
       dock.classList.add("warn");
-      colorHex = "#f97316";
+      glow.classList.add("warn");
       sonarBeep(460, 170);
       vibrar([60, 40, 60]);
     } else {
       dock.classList.add("ok");
-      colorHex = "#10b981";
+      glow.classList.add("ok");
       sonarBeep(920, 95);
       vibrar(45);
     }
 
-    glow.style.setProperty("--glow-color", colorHex);
-    glow.style.setProperty("--glow-opacity", "0.85");
     if (glowTimer) clearTimeout(glowTimer);
     glowTimer = setTimeout(() => {
-      glow.style.setProperty("--glow-opacity", "0");
+      glow.className = "screen-glow";
     }, 650);
   }
 
