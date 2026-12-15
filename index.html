@@ -90,8 +90,6 @@
       flex: 1;
       min-width: 0;
     }
-
-    /* Cuadros-botón de grupos */
     .grupos-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -129,8 +127,6 @@
     .grupo-sq-btn.selected .grupo-sq-sub {
       color: #dbeafe;
     }
-
-    /* Marco organizado de cámara */
     .camera-frame {
       position: relative;
       border-radius: 12px;
@@ -156,7 +152,6 @@
       box-shadow: 0 0 0 9999px rgba(2, 6, 23, 0.36);
       pointer-events: none;
     }
-
     #estado {
       margin-top: 10px;
       padding: 10px 12px;
@@ -180,7 +175,6 @@
       <button id="tabGrupos" type="button">Grupos</button>
     </div>
 
-    <!-- VISTA INICIO -->
     <div id="vistaInicio">
       <div class="card">
         <span class="section-label">Selecciona un grupo</span>
@@ -189,7 +183,6 @@
         </div>
       </div>
 
-      <!-- Panel de opciones al seleccionar grupo -->
       <div id="panelOpcionesGrupo" class="card hidden">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
           <span class="section-label" style="margin:0;">Opciones del grupo: <strong id="lblGrupoElegido" style="color:#f8fafc;">-</strong></span>
@@ -224,7 +217,6 @@
         </div>
       </div>
 
-      <!-- Cámara organizada (solo visible al activar) -->
       <div id="panelCamara" class="card hidden">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
           <span class="section-label" style="margin:0;">Escáner · <span id="lblAccionCamara" style="color:#38bdf8;">-</span></span>
@@ -240,7 +232,6 @@
       <div id="estado">Selecciona un grupo para comenzar.</div>
     </div>
 
-    <!-- VISTA GRUPOS -->
     <div id="vistaGrupos" class="hidden">
       <div class="card">
         <span class="section-label">+ Añadir grupo</span>
@@ -383,8 +374,14 @@
       if (data.ok && Array.isArray(data.grupos)) {
         grupos = data.grupos;
         pintarGrupos();
+      } else {
+        grupos = [];
+        pintarGrupos();
+        setEstado("No se pudieron cargar los grupos: " + (data.error || "respuesta inesperada"));
       }
     } catch (err) {
+      grupos = [];
+      pintarGrupos();
       setEstado("Error cargando grupos: " + err.message);
     }
   }
