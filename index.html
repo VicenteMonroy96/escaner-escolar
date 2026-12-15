@@ -182,24 +182,40 @@
     const readerDiv = document.getElementById("reader");
 
     if (!camaraActiva) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        mostrarEstado("Este navegador no soporta camara web o requiere HTTPS.", "err");
+        return;
+      }
+
       readerDiv.classList.remove("hidden");
       html5QrCode = new Html5QrCode("reader");
+
       try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+          audio: false
+        });
+        stream.getTracks().forEach(track => track.stop());
+
         await html5QrCode.start(
           { facingMode: "environment" },
-          { fps: 12, qrbox: { width: 230, height: 230 } },
+          { fps: 10, qrbox: { width: 220, height: 220 } },
           onScanSuccess
         );
+
         camaraActiva = true;
         btn.textContent = "Detener camara";
         btn.classList.add("stop");
         mostrarEstado("Camara activa. Enfoque el codigo QR.", "");
       } catch (err) {
         readerDiv.classList.add("hidden");
-        mostrarEstado("No fue posible acceder a la camara. Verifique los permisos del navegador.", "err");
+        mostrarEstado("Error camara: " + (err.name || err.message || "permiso denegado"), "err");
       }
     } else {
-      await html5QrCode.stop();
+      try {
+        await html5QrCode.stop();
+        html5QrCode.clear();
+      } catch (_) {}
       readerDiv.classList.add("hidden");
       camaraActiva = false;
       btn.textContent = "Iniciar camara";
