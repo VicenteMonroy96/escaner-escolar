@@ -19,7 +19,6 @@
       --green: #15803d;
       --green-hover: #166534;
       --yellow: #eab308;
-      --orange: #ea580c;
       --red: #b91c1c;
       --red-hover: #991b1b;
       --purple: #6d28d9;
@@ -40,25 +39,25 @@
       font-family: "Inter", "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
       font-size: 14px;
       font-weight: 400;
-      line-height: 1.28;
+      line-height: 1.3;
       min-height: 100dvh;
     }
 
     .app-wrap {
       max-width: 430px;
       margin: 0 auto;
-      padding: 6px 10px 10px;
+      padding: 7px 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
-    /* Encabezado compacto con logotipo SVG e indicador de conexión */
+    /* Encabezado compacto con logotipo SVG, indicador de conexión y caja de horario */
     .top-header {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 5px 9px;
+      border-radius: 12px;
+      padding: 6px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -68,20 +67,20 @@
     .brand-left {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       min-width: 0;
     }
 
     .logo-svg {
-      width: 30px;
-      height: 30px;
-      flex: 0 0 30px;
+      width: 32px;
+      height: 32px;
+      flex: 0 0 32px;
       display: block;
     }
 
     .brand-title {
       margin: 0;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 600;
       letter-spacing: -0.01em;
       color: var(--text);
@@ -99,7 +98,7 @@
 
     .brand-sub {
       margin: 0;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 400;
       color: var(--muted);
     }
@@ -108,7 +107,7 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 0.65rem;
+      font-size: 0.67rem;
       font-weight: 500;
       padding: 1px 6px;
       border-radius: 999px;
@@ -139,9 +138,10 @@
       background: var(--dark);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 3px 7px;
+      padding: 4px 8px;
       text-align: right;
       flex-shrink: 0;
+      max-width: 175px;
     }
 
     .clock-time {
@@ -153,9 +153,28 @@
     }
 
     .clock-date {
-      font-size: 0.64rem;
+      font-size: 0.65rem;
       font-weight: 400;
       color: var(--muted);
+      display: block;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .schedule-subject {
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: #93c5fd;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .schedule-range {
+      font-size: 0.63rem;
+      font-weight: 400;
+      color: #cbd5e1;
       display: block;
       font-variant-numeric: tabular-nums;
     }
@@ -164,19 +183,19 @@
     .nav-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      gap: 5px;
     }
 
     .tab-btn {
-      min-height: 30px;
+      min-height: 32px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       background: var(--surface);
       color: var(--muted);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 500;
       cursor: pointer;
-      padding: 3px 5px;
+      padding: 3px 6px;
       transition: background-color 0.12s ease, color 0.12s ease;
     }
 
@@ -191,11 +210,11 @@
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 6px 9px;
+      border-radius: 12px;
+      padding: 7px 10px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .row-between {
@@ -206,13 +225,13 @@
     }
 
     .label-mini {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 500;
       color: var(--muted);
     }
 
     .tag-activo {
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       font-weight: 500;
       color: #93c5fd;
     }
@@ -221,18 +240,18 @@
     .chips-horizontal {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 5px;
       align-items: center;
     }
 
     .chip-btn {
-      min-height: 25px;
-      padding: 2px 8px;
+      min-height: 27px;
+      padding: 3px 9px;
       border-radius: 7px;
       border: 1px solid var(--border);
       background: var(--dark);
       color: var(--text);
-      font-size: 0.73rem;
+      font-size: 0.75rem;
       font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
@@ -245,23 +264,23 @@
       font-weight: 600;
     }
 
-    /* Calificaciones 5 a 10 en botones pequeños horizontales (zona inferior para pulgar) */
+    /* Calificaciones 5 a 10 en botones pequeños horizontales */
     .grades-horizontal {
       display: flex;
       flex-wrap: nowrap;
-      gap: 4px;
+      gap: 5px;
       justify-content: space-between;
     }
 
     .grade-btn {
       flex: 1 1 0;
       min-width: 0;
-      height: 32px;
-      border-radius: 8px;
+      height: 30px;
+      border-radius: 7px;
       border: 1px solid var(--border);
       background: var(--dark);
       color: var(--text);
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 500;
       cursor: pointer;
       padding: 0;
@@ -276,13 +295,13 @@
 
     input[type="text"] {
       width: 100%;
-      min-height: 32px;
-      padding: 4px 9px;
+      min-height: 34px;
+      padding: 5px 10px;
       border-radius: 8px;
       border: 1px solid #475569;
       background: var(--dark);
       color: var(--text);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 400;
     }
 
@@ -298,11 +317,11 @@
     }
 
     .btn {
-      min-height: 34px;
+      min-height: 36px;
       border: 1px solid transparent;
-      border-radius: 8px;
-      padding: 4px 9px;
-      font-size: 0.8rem;
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
       font-weight: 500;
       color: #ffffff;
       cursor: pointer;
@@ -337,15 +356,11 @@
       border-radius: 10px;
       border: 3px solid var(--border);
       overflow: hidden;
-      height: 158px;
+      height: 185px;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .scanner-frame.calificar-compact {
-      height: 132px;
     }
 
     .scanner-frame.status-ok {
@@ -354,8 +369,8 @@
     }
 
     .scanner-frame.status-dup {
-      border-color: var(--orange);
-      box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.4);
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.35);
     }
 
     .scanner-frame.status-err {
@@ -371,11 +386,11 @@
     }
 
     .cam-placeholder {
-      padding: 10px;
+      padding: 12px;
       text-align: center;
       color: var(--muted);
       font-weight: 400;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
     }
 
     /* Estado compacto */
@@ -383,11 +398,11 @@
       background: var(--dark);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 0.76rem;
+      padding: 6px 10px;
+      font-size: 0.78rem;
       font-weight: 500;
       color: var(--text);
-      min-height: 29px;
+      min-height: 31px;
       display: flex;
       align-items: center;
     }
@@ -399,9 +414,9 @@
     }
 
     .status-box.dup {
-      background: #7c2d12;
-      border-color: #fb923c;
-      color: #ffedd5;
+      background: #713f12;
+      border-color: #facc15;
+      color: #fef08a;
     }
 
     .status-box.err {
@@ -414,8 +429,8 @@
     .activity-card {
       background: var(--dark);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 8px;
+      border-radius: 9px;
+      padding: 6px 9px;
       display: flex;
       flex-direction: column;
       gap: 3px;
@@ -429,7 +444,7 @@
     }
 
     .counter-text {
-      font-size: 0.71rem;
+      font-size: 0.73rem;
       font-weight: 500;
       color: #cbd5e1;
     }
@@ -440,13 +455,13 @@
     }
 
     .btn-sync {
-      min-height: 21px;
-      padding: 1px 7px;
+      min-height: 22px;
+      padding: 2px 8px;
       border-radius: 6px;
-      border: 1px solid #fb923c;
-      background: #7c2d12;
-      color: #ffedd5;
-      font-size: 0.68rem;
+      border: 1px solid #facc15;
+      background: #713f12;
+      color: #fef08a;
+      font-size: 0.7rem;
       font-weight: 500;
       cursor: pointer;
     }
@@ -467,7 +482,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      font-size: 0.69rem;
+      font-size: 0.71rem;
       color: var(--muted);
       border-top: 1px solid #1e293b;
       padding-top: 2px;
@@ -491,57 +506,6 @@
       color: var(--muted);
     }
 
-    /* Vista rápida de alumnos y actividades faltantes */
-    .student-box {
-      background: var(--dark);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .student-summary-line {
-      font-size: 0.71rem;
-      color: #e2e8f0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .missing-line {
-      font-size: 0.69rem;
-      color: #fdba74;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .students-mini-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      max-height: 76px;
-      overflow-y: auto;
-    }
-
-    .student-chip {
-      font-size: 0.69rem;
-      padding: 2px 7px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .student-chip.active {
-      background: var(--blue);
-      border-color: #60a5fa;
-      font-weight: 600;
-    }
-
     /* Pestaña Grupos */
     .create-group-row {
       display: grid;
@@ -553,7 +517,7 @@
       background: var(--dark);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 6px 9px;
+      padding: 7px 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -561,7 +525,7 @@
     }
 
     .group-manage-name {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 500;
       color: var(--text);
       overflow: hidden;
@@ -576,9 +540,9 @@
     }
 
     .btn-xs {
-      min-height: 26px;
-      padding: 2px 8px;
-      font-size: 0.72rem;
+      min-height: 28px;
+      padding: 3px 8px;
+      font-size: 0.74rem;
       border-radius: 6px;
     }
 
@@ -589,7 +553,7 @@
 </head>
 <body>
   <div class="app-wrap">
-    <!-- Encabezado con logotipo SVG e indicador de conexión -->
+    <!-- Encabezado compacto con logotipo SVG, indicador de conexión y horario -->
     <header class="top-header">
       <div class="brand-left">
         <svg class="logo-svg" viewBox="0 0 40 40" fill="none" aria-hidden="true">
@@ -612,6 +576,8 @@
       <div class="clock-box" aria-live="off">
         <span id="relojHora" class="clock-time">--:--:--</span>
         <span id="relojFecha" class="clock-date">--/--/----</span>
+        <span id="asignaturaActual" class="schedule-subject">Sin clase activa</span>
+        <span id="rangoHorarioActual" class="schedule-range">--:-- - --:--</span>
       </div>
     </header>
 
@@ -634,15 +600,44 @@
       </div>
     </section>
 
-    <!-- Controles superiores de cámara en Inicio / Asistencia / Calificar -->
-    <section id="bloqueCamaraSuperior" class="panel">
-      <div id="subInfoAsistencia" class="row-between hidden">
+    <!-- PESTAÑA INICIO -->
+    <main id="pestanaInicio" class="panel">
+      <div class="cam-controls">
+        <button id="btnIniciarCamara" type="button" class="btn btn-green" onclick="iniciarCamara()">Iniciar camara</button>
+        <button id="btnDetenerCamara" type="button" class="btn btn-red" onclick="detenerCamara()" disabled>Detener camara</button>
+      </div>
+    </main>
+
+    <!-- PESTAÑA ASISTENCIA -->
+    <section id="pestanaAsistencia" class="panel hidden">
+      <div class="row-between">
         <span class="label-mini">Pase de lista (A)</span>
         <span id="fechaAsistenciaLabel" class="tag-activo">--/--/----</span>
       </div>
       <div class="cam-controls">
-        <button id="btnIniciarCamara" type="button" class="btn btn-green" onclick="iniciarCamara()">Iniciar camara</button>
-        <button id="btnDetenerCamara" type="button" class="btn btn-red" onclick="detenerCamara()" disabled>Detener camara</button>
+        <button type="button" class="btn btn-green" onclick="iniciarCamara()">Iniciar camara</button>
+        <button type="button" class="btn btn-red" onclick="detenerCamara()">Detener camara</button>
+      </div>
+    </section>
+
+    <!-- PESTAÑA CALIFICAR -->
+    <section id="pestanaCalificar" class="panel hidden">
+      <input id="inputActividad" type="text" placeholder="Actividad (ej. Práctica 1, Examen)" />
+      <div class="row-between">
+        <span class="label-mini">Calificación</span>
+        <span id="calificacionActivaTexto" class="tag-activo">Seleccione 5 a 10</span>
+      </div>
+      <div id="botonesCalificacion" class="grades-horizontal" role="group" aria-label="Calificación de 5 a 10">
+        <button type="button" class="grade-btn" data-grade="5" onclick="seleccionarCalificacion(5)">5</button>
+        <button type="button" class="grade-btn" data-grade="6" onclick="seleccionarCalificacion(6)">6</button>
+        <button type="button" class="grade-btn" data-grade="7" onclick="seleccionarCalificacion(7)">7</button>
+        <button type="button" class="grade-btn" data-grade="8" onclick="seleccionarCalificacion(8)">8</button>
+        <button type="button" class="grade-btn" data-grade="9" onclick="seleccionarCalificacion(9)">9</button>
+        <button type="button" class="grade-btn" data-grade="10" onclick="seleccionarCalificacion(10)">10</button>
+      </div>
+      <div class="cam-controls">
+        <button type="button" class="btn btn-purple" onclick="iniciarCamara()">Iniciar camara</button>
+        <button type="button" class="btn btn-red" onclick="detenerCamara()">Detener camara</button>
       </div>
     </section>
 
@@ -654,21 +649,6 @@
       </div>
 
       <div id="estado" class="status-box" role="status" aria-live="polite">Listo.</div>
-
-      <!-- Vista rápida de alumnos y actividades faltantes -->
-      <div class="student-box">
-        <div class="row-between">
-          <span class="label-mini">Alumnos y faltantes (<span id="totalAlumnosGrupo">0</span>)</span>
-          <button type="button" class="btn-sync" style="border-color:#60a5fa; background:#1e3a8a; color:#dbeafe;" onclick="cargarAlumnosGrupo(true)">
-            Actualizar alumnos
-          </button>
-        </div>
-        <div id="resumenAlumnoActual" class="student-summary-line">Alumno: —</div>
-        <div id="faltantesAlumnoActual" class="missing-line">Faltantes: —</div>
-        <div id="listaRapidaAlumnos" class="students-mini-grid">
-          <span class="label-mini">Sin alumnos cargados</span>
-        </div>
-      </div>
 
       <div class="activity-card">
         <div class="activity-top">
@@ -683,23 +663,6 @@
             <span class="recent-time">--:--</span>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Controles de calificación en la parte inferior para alcance del pulgar -->
-    <section id="bloqueCalificarInferior" class="panel hidden">
-      <input id="inputActividad" type="text" placeholder="Actividad (ej. Práctica 1, Examen)" oninput="refrescarVistaAlumnoActual()" />
-      <div class="row-between">
-        <span class="label-mini">Calificación (pulgar)</span>
-        <span id="calificacionActivaTexto" class="tag-activo">Seleccione 5 a 10</span>
-      </div>
-      <div id="botonesCalificacion" class="grades-horizontal" role="group" aria-label="Calificación de 5 a 10">
-        <button type="button" class="grade-btn" data-grade="5" onclick="seleccionarCalificacion(5)">5</button>
-        <button type="button" class="grade-btn" data-grade="6" onclick="seleccionarCalificacion(6)">6</button>
-        <button type="button" class="grade-btn" data-grade="7" onclick="seleccionarCalificacion(7)">7</button>
-        <button type="button" class="grade-btn" data-grade="8" onclick="seleccionarCalificacion(8)">8</button>
-        <button type="button" class="grade-btn" data-grade="9" onclick="seleccionarCalificacion(9)">9</button>
-        <button type="button" class="grade-btn" data-grade="10" onclick="seleccionarCalificacion(10)">10</button>
       </div>
     </section>
 
@@ -735,7 +698,7 @@
       grupoSel: "sivm_grupo_sel_v1",
       colaOffline: "sivm_offline_queue_v1",
       actividadHoy: "sivm_actividad_hoy_v1",
-      alumnosPrefijo: "sivm_alumnos_v1_"
+      horario: "sivm_horario_cache_v1"
     };
 
     let pestanaActual = "inicio";
@@ -750,11 +713,110 @@
     let ultimoCodigo = "";
     let ultimoTiempoLectura = 0;
     let gruposCache = [];
-    let alumnosGrupoActual = [];
-    let actividadesGrupoActual = [];
-    let alumnoActivoId = "";
+    let horarioCache = [];
     let feedbackTimer = null;
     let audioCtx = null;
+
+    function normalizarTextoDia(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
+    function obtenerDiaSemanaActualNorm() {
+      const dias = ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"];
+      return dias[new Date().getDay()] || "";
+    }
+
+    function horaAMinutos(hhmm) {
+      const m = String(hhmm || "").trim().match(/^(\d{1,2}):(\d{2})$/);
+      if (!m) return null;
+      return Number(m[1]) * 60 + Number(m[2]);
+    }
+
+    function leerHorarioCacheLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.horario);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function guardarHorarioCacheLocal(lista) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.horario, JSON.stringify(lista));
+      } catch (_) {}
+    }
+
+    function actualizarHorarioEnEncabezado() {
+      const asigEl = document.getElementById("asignaturaActual");
+      const rangeEl = document.getElementById("rangoHorarioActual");
+      if (!asigEl || !rangeEl) return;
+
+      if (!horarioCache.length) {
+        asigEl.textContent = "Sin horario";
+        rangeEl.textContent = "Hoja _HORARIO";
+        return;
+      }
+
+      const ahora = new Date();
+      const diaHoy = obtenerDiaSemanaActualNorm();
+      const minutosActuales = ahora.getHours() * 60 + ahora.getMinutes();
+
+      const delDia = horarioCache.filter(item => normalizarTextoDia(item.dia) === diaHoy);
+      let activa = null;
+
+      // Priorizar coincidencia exacta con grupo seleccionado y franja activa
+      for (const item of delDia) {
+        const ini = horaAMinutos(item.inicio);
+        const fin = horaAMinutos(item.fin);
+        if (ini !== null && fin !== null && minutosActuales >= ini && minutosActuales <= fin) {
+          if (grupoSeleccionado && item.grupo && item.grupo.trim() === grupoSeleccionado) {
+            activa = item;
+            break;
+          }
+          if (!activa) {
+            activa = item;
+          }
+        }
+      }
+
+      if (activa) {
+        asigEl.textContent = activa.asignatura + (activa.grupo ? " · " + activa.grupo : "");
+        rangeEl.textContent = activa.inicio + " - " + activa.fin;
+      } else {
+        asigEl.textContent = "Sin clase activa";
+        rangeEl.textContent = "Fuera de horario";
+      }
+    }
+
+    async function cargarHorario() {
+      const cached = leerHorarioCacheLocal();
+      if (cached.length > 0) {
+        horarioCache = cached;
+        actualizarHorarioEnEncabezado();
+      }
+
+      try {
+        const data = await apiGet({ accion: "horario" });
+        const lista = Array.isArray(data)
+          ? data
+          : Array.isArray(data && data.horario)
+          ? data.horario
+          : [];
+        horarioCache = lista;
+        guardarHorarioCacheLocal(lista);
+        actualizarHorarioEnEncabezado();
+      } catch (_) {
+        if (!horarioCache.length) {
+          actualizarHorarioEnEncabezado();
+        }
+      }
+    }
 
     function getFechaClaveHoy() {
       const d = new Date();
@@ -790,9 +852,9 @@
       document.getElementById("relojHora").textContent = horaTexto;
       document.getElementById("relojFecha").textContent = fechaTexto;
       document.getElementById("fechaAsistenciaLabel").textContent = fechaTexto;
+      actualizarHorarioEnEncabezado();
     }
 
-    // --- Caché de grupos ---
     function leerGruposCacheLocal() {
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.grupos);
@@ -809,214 +871,6 @@
       } catch (_) {}
     }
 
-    // --- Vista rápida de alumnos y actividades faltantes ---
-    function leerCacheAlumnosGrupo(grupo) {
-      if (!grupo) return { alumnos: [], actividades: [] };
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.alumnosPrefijo + encodeURIComponent(grupo));
-        const parsed = raw ? JSON.parse(raw) : null;
-        if (parsed && Array.isArray(parsed.alumnos)) {
-          return {
-            alumnos: parsed.alumnos,
-            actividades: Array.isArray(parsed.actividades) ? parsed.actividades : []
-          };
-        }
-      } catch (_) {}
-      return { alumnos: [], actividades: [] };
-    }
-
-    function guardarCacheAlumnosGrupo(grupo, alumnos, actividades) {
-      if (!grupo) return;
-      try {
-        localStorage.setItem(
-          STORAGE_KEYS.alumnosPrefijo + encodeURIComponent(grupo),
-          JSON.stringify({ alumnos: alumnos, actividades: actividades })
-        );
-      } catch (_) {}
-    }
-
-    function normalizarDatosAlumnos(data) {
-      const rawAlumnos = Array.isArray(data)
-        ? data
-        : Array.isArray(data && data.alumnos)
-        ? data.alumnos
-        : [];
-
-      const actividadesSet = new Set();
-      if (data && Array.isArray(data.actividades)) {
-        data.actividades.forEach(a => {
-          const act = String(a || "").trim();
-          if (act) actividadesSet.add(act);
-        });
-      }
-
-      const alumnos = rawAlumnos.map(item => {
-        if (typeof item === "string") {
-          return { id: item.trim(), nombre: "", calificaciones: {} };
-        }
-        const id = String(item.id || item.ID || item.codigo || item.QR || "").trim();
-        const nombre = String(item.nombre || item.Nombre || "").trim();
-        const calificaciones = {};
-
-        const fuenteCal = item.calificaciones || item.notas || item.actividades || null;
-        if (fuenteCal && typeof fuenteCal === "object" && !Array.isArray(fuenteCal)) {
-          Object.entries(fuenteCal).forEach(([k, v]) => {
-            const act = String(k || "").trim();
-            if (act) {
-              actividadesSet.add(act);
-              if (v !== "" && v !== null && v !== undefined) {
-                calificaciones[act] = v;
-              }
-            }
-          });
-        }
-
-        // También revisar claves directas si el backend envía actividades como propiedades
-        Object.keys(item || {}).forEach(k => {
-          const kl = k.toLowerCase();
-          if (["id", "nombre", "calificaciones", "notas", "actividades", "asistencia", "faltantes"].includes(kl)) return;
-          const val = item[k];
-          if (val !== undefined) {
-            actividadesSet.add(k.trim());
-            if (val !== "" && val !== null) {
-              calificaciones[k.trim()] = val;
-            }
-          }
-        });
-
-        return { id: id, nombre: nombre, calificaciones: calificaciones };
-      }).filter(a => a.id);
-
-      const actInput = (document.getElementById("inputActividad")?.value || "").trim();
-      if (actInput) actividadesSet.add(actInput);
-
-      return {
-        alumnos: alumnos,
-        actividades: Array.from(actividadesSet)
-      };
-    }
-
-    function obtenerFaltantesAlumno(alumno) {
-      if (!alumno) return [];
-      const cal = alumno.calificaciones || {};
-      return actividadesGrupoActual.filter(act => {
-        const val = cal[act];
-        return val === undefined || val === null || String(val).trim() === "";
-      });
-    }
-
-    function refrescarVistaAlumnoActual() {
-      const actInput = (document.getElementById("inputActividad")?.value || "").trim();
-      if (actInput && !actividadesGrupoActual.includes(actInput)) {
-        actividadesGrupoActual.push(actInput);
-      }
-
-      const totalEl = document.getElementById("totalAlumnosGrupo");
-      const resEl = document.getElementById("resumenAlumnoActual");
-      const falEl = document.getElementById("faltantesAlumnoActual");
-      const gridEl = document.getElementById("listaRapidaAlumnos");
-
-      if (totalEl) totalEl.textContent = String(alumnosGrupoActual.length);
-
-      if (!gridEl) return;
-      gridEl.innerHTML = "";
-
-      if (!alumnosGrupoActual.length) {
-        gridEl.innerHTML = '<span class="label-mini">Sin alumnos en este grupo</span>';
-        if (resEl) resEl.textContent = "Alumno: —";
-        if (falEl) falEl.textContent = "Faltantes: —";
-        return;
-      }
-
-      if (!alumnoActivoId || !alumnosGrupoActual.some(a => a.id === alumnoActivoId)) {
-        alumnoActivoId = alumnosGrupoActual[0].id;
-      }
-
-      alumnosGrupoActual.forEach(al => {
-        const chip = document.createElement("button");
-        chip.type = "button";
-        chip.className = "student-chip" + (al.id === alumnoActivoId ? " active" : "");
-        chip.textContent = al.nombre ? al.id + " · " + al.nombre : al.id;
-        chip.onclick = () => {
-          alumnoActivoId = al.id;
-          refrescarVistaAlumnoActual();
-        };
-        gridEl.appendChild(chip);
-      });
-
-      const actual = alumnosGrupoActual.find(a => a.id === alumnoActivoId) || alumnosGrupoActual[0];
-      const etiquetaAlumno = actual.nombre ? actual.id + " (" + actual.nombre + ")" : actual.id;
-      const hechas = Object.keys(actual.calificaciones || {});
-      const faltantes = obtenerFaltantesAlumno(actual);
-
-      if (resEl) {
-        resEl.textContent = "Alumno: " + etiquetaAlumno + " · Hechas: " + (hechas.length ? hechas.join(", ") : "0");
-      }
-
-      if (falEl) {
-        if (!actividadesGrupoActual.length) {
-          falEl.textContent = "Faltantes: sin actividades detectadas aún";
-        } else if (!faltantes.length) {
-          falEl.style.color = "#86efac";
-          falEl.textContent = "Faltantes: ninguna (todo al corriente)";
-        } else {
-          falEl.style.color = "#fdba74";
-          falEl.textContent = "Faltantes (" + faltantes.length + "): " + faltantes.join(", ");
-        }
-      }
-    }
-
-    async function cargarAlumnosGrupo(forzarRed = false) {
-      if (!grupoSeleccionado) {
-        alumnosGrupoActual = [];
-        actividadesGrupoActual = [];
-        alumnoActivoId = "";
-        refrescarVistaAlumnoActual();
-        return;
-      }
-
-      const cached = leerCacheAlumnosGrupo(grupoSeleccionado);
-      alumnosGrupoActual = cached.alumnos;
-      actividadesGrupoActual = cached.actividades;
-      refrescarVistaAlumnoActual();
-
-      if (!forzarRed && !navigator.onLine) return;
-
-      try {
-        const data = await apiGet({ accion: "alumnos", grupo: grupoSeleccionado });
-        const norm = normalizarDatosAlumnos(data);
-        alumnosGrupoActual = norm.alumnos;
-        actividadesGrupoActual = norm.actividades;
-        guardarCacheAlumnosGrupo(grupoSeleccionado, alumnosGrupoActual, actividadesGrupoActual);
-        refrescarVistaAlumnoActual();
-        actualizarIndicadorConexion(false);
-      } catch (_) {
-        // Conserva caché local si falla la red
-      }
-    }
-
-    function actualizarAlumnoLocalTrasRegistro(idAlumno, actividad, calificacion) {
-      if (!idAlumno) return;
-      let al = alumnosGrupoActual.find(item => item.id === idAlumno);
-      if (!al) {
-        al = { id: idAlumno, nombre: "", calificaciones: {} };
-        alumnosGrupoActual.unshift(al);
-      }
-      if (actividad) {
-        if (!actividadesGrupoActual.includes(actividad)) {
-          actividadesGrupoActual.push(actividad);
-        }
-        if (calificacion !== undefined && calificacion !== null) {
-          al.calificaciones = al.calificaciones || {};
-          al.calificaciones[actividad] = calificacion;
-        }
-      }
-      alumnoActivoId = idAlumno;
-      guardarCacheAlumnosGrupo(grupoSeleccionado, alumnosGrupoActual, actividadesGrupoActual);
-      refrescarVistaAlumnoActual();
-    }
-
-    // --- Contador del día y últimos 3 registros ---
     function leerActividadHoy() {
       const hoy = getFechaClaveHoy();
       try {
@@ -1089,7 +943,6 @@
       });
     }
 
-    // --- Cola sin conexión (offline) ---
     function leerColaOffline() {
       try {
         const raw = localStorage.getItem(STORAGE_KEYS.colaOffline);
@@ -1181,34 +1034,28 @@
       ["inicio", "asistencia", "calificar", "grupos"].forEach(p => {
         const cap = p.charAt(0).toUpperCase() + p.slice(1);
         document.getElementById("tab" + cap).classList.toggle("active", p === pestana);
+        document.getElementById("pestana" + cap).classList.toggle("hidden", p !== pestana);
       });
 
       const esGrupos = pestana === "grupos";
-      const esCalificar = pestana === "calificar";
-      const esAsistencia = pestana === "asistencia";
-
       document.getElementById("bloqueGruposHorizontal").classList.toggle("hidden", esGrupos);
-      document.getElementById("bloqueCamaraSuperior").classList.toggle("hidden", esGrupos);
       document.getElementById("bloqueVisor").classList.toggle("hidden", esGrupos);
-      document.getElementById("bloqueCalificarInferior").classList.toggle("hidden", !esCalificar);
-      document.getElementById("subInfoAsistencia").classList.toggle("hidden", !esAsistencia);
-      document.getElementById("pestanaGrupos").classList.toggle("hidden", !esGrupos);
-      document.getElementById("visorMarco").classList.toggle("calificar-compact", esCalificar);
 
-      if (esCalificar) {
+      if (pestana === "calificar") {
         modoActual = "calificar";
         setEstado(
           calificacionSeleccionada !== null
             ? "Calificar con " + calificacionSeleccionada + ". Pulse Iniciar camara."
-            : "Actividad y nota (5-10) abajo al alcance.",
+            : "Indique actividad y elija calificación (5 a 10).",
           ""
         );
       } else if (pestana === "asistencia" || pestana === "inicio") {
         modoActual = "asistencia";
         setEstado("Modo Asistencia listo.", "");
-      } else if (esGrupos) {
+      } else if (pestana === "grupos") {
         detenerCamara();
         cargarGrupos();
+        cargarHorario();
       }
     }
 
@@ -1219,7 +1066,7 @@
       } catch (_) {}
       document.getElementById("grupoSeleccionadoTexto").textContent = grupoSeleccionado || "Sin grupo";
       renderBotonesGruposHorizontal();
-      cargarAlumnosGrupo(true);
+      actualizarHorarioEnEncabezado();
     }
 
     function seleccionarCalificacion(nota) {
@@ -1242,66 +1089,30 @@
       el.className = "status-box" + (tipo ? " " + tipo : "");
     }
 
-    // --- Sonidos y vibración diferenciados por estado (ok / dup / err) ---
-    function reproducirSonidoEstado(tipo) {
+    function reproducirTonoOk() {
       try {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return;
         if (!audioCtx) audioCtx = new AudioContextClass();
         if (audioCtx.state === "suspended") audioCtx.resume();
 
-        const ahora = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.16);
 
-        if (tipo === "ok") {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(880, ahora);
-          gain.gain.setValueAtTime(0.14, ahora);
-          gain.gain.exponentialRampToValueAtTime(0.001, ahora + 0.15);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(ahora);
-          osc.stop(ahora + 0.16);
-        } else if (tipo === "dup") {
-          [0, 0.11].forEach(offset => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = "triangle";
-            osc.frequency.setValueAtTime(587.33, ahora + offset);
-            gain.gain.setValueAtTime(0.14, ahora + offset);
-            gain.gain.exponentialRampToValueAtTime(0.001, ahora + offset + 0.08);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(ahora + offset);
-            osc.stop(ahora + offset + 0.09);
-          });
-        } else if (tipo === "err") {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(220, ahora);
-          osc.frequency.linearRampToValueAtTime(155, ahora + 0.24);
-          gain.gain.setValueAtTime(0.14, ahora);
-          gain.gain.exponentialRampToValueAtTime(0.001, ahora + 0.25);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(ahora);
-          osc.stop(ahora + 0.26);
-        }
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.17);
       } catch (_) {}
     }
 
-    function vibrarPorEstado(tipo) {
+    function vibrarCorto() {
       try {
-        if (!navigator.vibrate) return;
-        if (tipo === "ok") {
-          navigator.vibrate(110);
-        } else if (tipo === "dup") {
-          navigator.vibrate([70, 60, 70]);
-        } else if (tipo === "err") {
-          navigator.vibrate([180, 70, 90]);
-        }
+        if (navigator.vibrate) navigator.vibrate(110);
       } catch (_) {}
     }
 
@@ -1311,16 +1122,12 @@
 
       if (tipo === "ok") {
         marco.classList.add("status-ok");
-        vibrarPorEstado("ok");
-        reproducirSonidoEstado("ok");
+        vibrarCorto();
+        reproducirTonoOk();
       } else if (tipo === "dup") {
         marco.classList.add("status-dup");
-        vibrarPorEstado("dup");
-        reproducirSonidoEstado("dup");
       } else if (tipo === "err") {
         marco.classList.add("status-err");
-        vibrarPorEstado("err");
-        reproducirSonidoEstado("err");
       }
 
       setEstado(mensaje, tipo);
@@ -1356,7 +1163,6 @@
     }
 
     function aplicarListaGruposEnUI(lista, grupoPreferido = "") {
-      const grupoAnterior = grupoSeleccionado;
       gruposCache = lista;
       const guardado = (() => {
         try {
@@ -1378,12 +1184,7 @@
       document.getElementById("grupoSeleccionadoTexto").textContent = grupoSeleccionado || "Sin grupo";
       renderBotonesGruposHorizontal();
       renderListaGestionGrupos();
-
-      if (grupoSeleccionado && grupoSeleccionado !== grupoAnterior) {
-        cargarAlumnosGrupo(true);
-      } else if (!alumnosGrupoActual.length && grupoSeleccionado) {
-        cargarAlumnosGrupo(false);
-      }
+      actualizarHorarioEnEncabezado();
     }
 
     async function cargarGrupos(grupoPreferido = "") {
@@ -1657,7 +1458,6 @@
         return;
       }
 
-      const idAlumnoLimpio = codigoQr.includes("|") ? codigoQr.split("|")[0].trim() : codigoQr;
       procesandoLectura = true;
       const payload = {
         grupo: grupoSeleccionado,
@@ -1667,7 +1467,6 @@
       };
 
       let etiquetaResumen = "";
-      let actividadActual = "";
 
       if (modoActual === "asistencia") {
         payload.accion = "asistencia";
@@ -1675,24 +1474,23 @@
         etiquetaResumen = "[" + grupoSeleccionado + "] Asistencia · " + codigoQr;
         setEstado("Registrando asistencia: " + codigoQr + "...", "");
       } else {
-        actividadActual = document.getElementById("inputActividad").value.trim();
-        if (!actividadActual || calificacionSeleccionada === null) {
+        const actividad = document.getElementById("inputActividad").value.trim();
+        if (!actividad || calificacionSeleccionada === null) {
           mostrarRetroalimentacion("err", "Falta actividad o calificación.");
           procesandoLectura = false;
           return;
         }
         payload.accion = "calificar";
         payload.modo = "calificar";
-        payload.actividad = actividadActual;
+        payload.actividad = actividad;
         payload.calificacion = calificacionSeleccionada;
-        etiquetaResumen = "[" + grupoSeleccionado + "] " + actividadActual + " (" + calificacionSeleccionada + ") · " + codigoQr;
-        setEstado("Guardando " + calificacionSeleccionada + " en '" + actividadActual + "'...", "");
+        etiquetaResumen = "[" + grupoSeleccionado + "] " + actividad + " (" + calificacionSeleccionada + ") · " + codigoQr;
+        setEstado("Guardando " + calificacionSeleccionada + " en '" + actividad + "'...", "");
       }
 
       if (!navigator.onLine) {
         encolarRegistroOffline(payload);
         registrarActividadHoy(etiquetaResumen, true);
-        actualizarAlumnoLocalTrasRegistro(idAlumnoLimpio, actividadActual, calificacionSeleccionada);
         actualizarIndicadorConexion(true);
         mostrarRetroalimentacion("ok", "Guardado sin conexión en cola: " + codigoQr);
         procesandoLectura = false;
@@ -1706,17 +1504,14 @@
         if (!res || res.ok === false) {
           mostrarRetroalimentacion("err", (res && (res.mensaje || res.error)) || "Error al registrar.");
         } else if (res.duplicado === true || res.estado === "duplicado" || /ya registrado|duplicad/i.test(String(res.mensaje || ""))) {
-          actualizarAlumnoLocalTrasRegistro(idAlumnoLimpio, actividadActual, null);
           mostrarRetroalimentacion("dup", res.mensaje || "Ya registrado: " + codigoQr);
         } else {
           registrarActividadHoy(etiquetaResumen, false);
-          actualizarAlumnoLocalTrasRegistro(idAlumnoLimpio, actividadActual, calificacionSeleccionada);
           mostrarRetroalimentacion("ok", res.mensaje || "Registrado: " + codigoQr);
         }
       } catch (_) {
         encolarRegistroOffline(payload);
         registrarActividadHoy(etiquetaResumen, true);
-        actualizarAlumnoLocalTrasRegistro(idAlumnoLimpio, actividadActual, calificacionSeleccionada);
         actualizarIndicadorConexion(true);
         mostrarRetroalimentacion("ok", "Sin red: guardado en cola local (" + codigoQr + ")");
       } finally {
@@ -1727,7 +1522,7 @@
     window.addEventListener("online", () => {
       actualizarIndicadorConexion(false);
       sincronizarColaOffline();
-      if (grupoSeleccionado) cargarAlumnosGrupo(true);
+      cargarHorario();
     });
 
     window.addEventListener("offline", () => {
@@ -1740,8 +1535,8 @@
     actualizarIndicadorConexion();
     renderActividadHoy();
     actualizarBotonColaOffline();
-    refrescarVistaAlumnoActual();
     cargarGrupos();
+    cargarHorario();
     if (navigator.onLine && leerColaOffline().length > 0) {
       sincronizarColaOffline();
     }
